@@ -37,167 +37,10 @@ import {
   Megaphone,
   Check,
 } from "lucide-react";
+import { ADMIN_COPY } from "@/i18n/page-copy";
 
 type AdminTab = "overview" | "traffic" | "tenants" | "complaints" | "operations";
 
-const ADMIN_COPY = {
-  en: {
-    pageTitle: "System Administration & Platform Analytics",
-    pageSubtitle:
-      "Monitor website visitors, platform usage, registered companies, customer complaints, and administrative commands.",
-    tabOverview: "Platform Overview",
-    tabTraffic: "Visitors & Usage",
-    tabTenants: "Companies",
-    tabComplaints: "Complaints & Support",
-    tabOperations: "Admin Commands & Logs",
-    visitors30d: "Website Visitors (30d)",
-    liveNow: "Active right now",
-    registeredCompanies: "Registered Companies",
-    activeCompaniesSub: "Active workspaces",
-    openComplaints: "Open Customer Tickets",
-    needsResponseSub: "Awaiting admin reply",
-    systemHealth: "Infrastructure Status",
-    pageViews30d: "Total Page Views (30d)",
-    avgSession: "Avg. Session Duration",
-    signupConversion: "Visitor-to-Signup Rate",
-    dailyTrafficTitle: "Daily Website Visitors & Signups (Last 7 Days)",
-    dailyTrafficSub: "Unique visitors, page views, and new company registrations",
-    featureUsageTitle: "Most Used Platform Modules",
-    featureUsageSub: "Share of customer activity across platform tools",
-    regionsTitle: "Visitors by Geographic Region",
-    regionsSub: "Distribution of website traffic across key markets",
-    recentComplaintsTitle: "Latest Customer Complaints",
-    viewAllComplaints: "View All Tickets",
-    recentCompaniesTitle: "Recently Active Companies",
-    manageAllCompanies: "Manage All Companies",
-    filterAll: "All",
-    filterOpen: "Open",
-    filterInProgress: "In Progress",
-    filterResolved: "Resolved",
-    filterActive: "Active",
-    filterSuspended: "Suspended",
-    replyPlaceholder: "Write an official response to the customer...",
-    sendReplyResolve: "Send Reply & Mark Resolved",
-    markInProgress: "Mark In Progress",
-    adminReplyLabel: "Admin Response:",
-    broadcastTitle: "Broadcast Announcement to All Companies",
-    broadcastSub:
-      "Send an instant system notification to all active company owners.",
-    broadcastSubjectPlaceholder: "Announcement title (e.g. Scheduled Maintenance or New Feature)",
-    broadcastMsgPlaceholder: "Enter the message to deliver to all company workspaces...",
-    sendBroadcastBtn: "Send Announcement to All Companies",
-    auditLogsTitle: "Administrative Audit Trail & Security Logs",
-    auditLogsSub: "Chronological record of root actions and infrastructure events",
-    visitorsUnit: "visitors",
-    viewsUnit: "views",
-    signupsUnit: "signups",
-    sessionsUnit: "sessions",
-  },
-  tr: {
-    pageTitle: "Sistem Yönetimi ve Platform Analitiği",
-    pageSubtitle:
-      "Web sitesi ziyaretçilerini, platform kullanımını, kayıtlı şirketleri, müşteri şikayetlerini ve yönetim komutlarını izleyin.",
-    tabOverview: "Genel Bakış",
-    tabTraffic: "Ziyaretçi ve Kullanım",
-    tabTenants: "Şirketler",
-    tabComplaints: "Müşteri Şikayetleri",
-    tabOperations: "Komutlar ve Kayıtlar",
-    visitors30d: "Site Ziyaretçileri (30G)",
-    liveNow: "Şu an aktif",
-    registeredCompanies: "Kayıtlı Şirketler",
-    activeCompaniesSub: "Aktif çalışma alanı",
-    openComplaints: "Açık Müşteri Talepleri",
-    needsResponseSub: "Yönetici yanıtı bekliyor",
-    systemHealth: "Altyapı Durumu",
-    pageViews30d: "Toplam Sayfa Görüntüleme",
-    avgSession: "Ort. Oturum Süresi",
-    signupConversion: "Kayıt Dönüşüm Oranı",
-    dailyTrafficTitle: "Günlük Ziyaretçi ve Yeni Şirket Kayıtları (Son 7 Gün)",
-    dailyTrafficSub: "Tekil ziyaretçiler, sayfa görüntülemeleri ve yeni kayıtlar",
-    featureUsageTitle: "En Çok Kullanılan Platform Özellikleri",
-    featureUsageSub: "Müşterilerin platform araçlarındaki kullanım dağılımı",
-    regionsTitle: "Bölgelere Göre Ziyaretçi Dağılımı",
-    regionsSub: "Ana pazarlara göre web sitesi trafiği",
-    recentComplaintsTitle: "Son Müşteri Şikayetleri",
-    viewAllComplaints: "Tüm Talepleri Gör",
-    recentCompaniesTitle: "Kayıtlı Şirketler Özeti",
-    manageAllCompanies: "Tüm Şirketleri Yönet",
-    filterAll: "Tümü",
-    filterOpen: "Açık",
-    filterInProgress: "İşlemde",
-    filterResolved: "Çözüldü",
-    filterActive: "Aktif",
-    filterSuspended: "Askıda",
-    replyPlaceholder: "Müşteriye resmi yanıtınızı yazın...",
-    sendReplyResolve: "Yanıtı Gönder ve Çözüldü İşaretle",
-    markInProgress: "İşleme Al",
-    adminReplyLabel: "Yönetici Yanıtı:",
-    broadcastTitle: "Tüm Şirketlere Sistem Duyurusu Gönder",
-    broadcastSub:
-      "Tüm aktif şirket sahiplerine anında sistem bildirimi gönderin.",
-    broadcastSubjectPlaceholder: "Duyuru başlığı (örn. Yeni Özellik veya Planlı Bakım)",
-    broadcastMsgPlaceholder: "Tüm şirketlere iletilecek duyuru metnini yazın...",
-    sendBroadcastBtn: "Duyuruyu Tüm Şirketlere Gönder",
-    auditLogsTitle: "Yönetim Denetim İzi ve Güvenlik Kayıtları",
-    auditLogsSub: "Yönetici işlemlerinin ve sistem olaylarının kronolojik kaydı",
-    visitorsUnit: "ziyaretçi",
-    viewsUnit: "görüntüleme",
-    signupsUnit: "kayıt",
-    sessionsUnit: "oturum",
-  },
-  ar: {
-    pageTitle: "لوحة إدارة النظام وتحليلات المنصة",
-    pageSubtitle:
-      "متابعة عدد زوار الموقع، تحليلات استخدام الميزات، إدارة الشركات والعملاء، معالجة الشكاوى، وتنفيذ الأوامر الإدارية.",
-    tabOverview: "نظرة عامة",
-    tabTraffic: "الزوار واستخدام الموقع",
-    tabTenants: "إدارة الشركات",
-    tabComplaints: "شكاوى العملاء",
-    tabOperations: "الأوامر الإدارية والسجلات",
-    visitors30d: "زوار الموقع (30 يوماً)",
-    liveNow: "متصل الآن",
-    registeredCompanies: "الشركات المسجلة",
-    activeCompaniesSub: "شركة نشطة",
-    openComplaints: "شكاوى بانتظار الرد",
-    needsResponseSub: "تحتاج لمراجعة الإدارة",
-    systemHealth: "حالة الخوادم والنظام",
-    pageViews30d: "إجمالي مشاهدات الصفحات",
-    avgSession: "متوسط مدة الجلسة",
-    signupConversion: "معدل تسجيل الشركات",
-    dailyTrafficTitle: "حركة زوار الموقع وتسجيل الشركات اليومية (آخر 7 أيام)",
-    dailyTrafficSub: "عدد الزوار الفريدين ومشاهدات الصفحات والشركات الجديدة كل يوم",
-    featureUsageTitle: "أكثر أقسام الموقع استخداماً من قبل العملاء",
-    featureUsageSub: "نسبة استخدام أدوات المنصة بين أصحاب الشركات",
-    regionsTitle: "توزيع زوار الموقع حسب الدول",
-    regionsSub: "نسبة الزيارات حسب الأسواق الرئيسية",
-    recentComplaintsTitle: "أحدث شكاوى واستفسارات العملاء",
-    viewAllComplaints: "عرض جميع الشكاوى",
-    recentCompaniesTitle: "أحدث الشركات المسجلة في المنصة",
-    manageAllCompanies: "إدارة جميع الشركات",
-    filterAll: "الكل",
-    filterOpen: "مفتوحة",
-    filterInProgress: "قيد المعالجة",
-    filterResolved: "تم الحل",
-    filterActive: "نشط",
-    filterSuspended: "موقوف",
-    replyPlaceholder: "اكتب رد الإدارة الرسمي على شكوى العميل...",
-    sendReplyResolve: "إرسال الرد وإنهاء الشكوى",
-    markInProgress: "تحويل لقيد المعالجة",
-    adminReplyLabel: "رد الإدارة:",
-    broadcastTitle: "إرسال تنبيه أو إعلان عام لجميع الشركات",
-    broadcastSub:
-      "إرسال إشعار إداري فوري يظهر لجميع أصحاب الشركات المسجلين في المنصة.",
-    broadcastSubjectPlaceholder: "عنوان الإعلان (مثال: تحديث جديد أو صيانة مجدولة)",
-    broadcastMsgPlaceholder: "اكتب نص الرسالة أو التنبيه الموجه لأصحاب الشركات...",
-    sendBroadcastBtn: "إرسال الإعلان لجميع الشركات",
-    auditLogsTitle: "سجل العمليات الإدارية والأمان",
-    auditLogsSub: "سجل زمني موثق لجميع الأوامر الإدارية وحالة الخوادم",
-    visitorsUnit: "زائر",
-    viewsUnit: "مشاهدة",
-    signupsUnit: "شركة جديدة",
-    sessionsUnit: "جلسة",
-  },
-} as const;
 
 export default function AdminDashboardPage() {
   const { session } = useAuth();
@@ -447,7 +290,7 @@ export default function AdminDashboardPage() {
               onClick={() => setTab(tab.id)}
               className={`px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2 border transition-all shrink-0 ${
                 isCurrent
-                  ? "border-accent-violet/40 text-white bg-accent-violet/20 shadow-glow-violet"
+                  ? "border-accent-violet/40 text-white bg-accent-violet/20"
                   : "border-transparent text-txt-secondary hover:text-white hover:bg-white/5"
               }`}
             >
@@ -487,7 +330,7 @@ export default function AdminDashboardPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div
               onClick={() => setTab("traffic")}
-              className="glass-card-interactive p-5 space-y-3 cursor-pointer"
+              className="surface-card-interactive p-5 space-y-3 cursor-pointer"
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold text-txt-secondary">
@@ -511,7 +354,7 @@ export default function AdminDashboardPage() {
 
             <div
               onClick={() => setTab("tenants")}
-              className="glass-card-interactive p-5 space-y-3 cursor-pointer"
+              className="surface-card-interactive p-5 space-y-3 cursor-pointer"
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold text-txt-secondary">
@@ -532,7 +375,7 @@ export default function AdminDashboardPage() {
 
             <div
               onClick={() => setTab("complaints")}
-              className="glass-card-interactive p-5 space-y-3 cursor-pointer"
+              className="surface-card-interactive p-5 space-y-3 cursor-pointer"
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold text-txt-secondary">
@@ -550,7 +393,7 @@ export default function AdminDashboardPage() {
 
             <div
               onClick={() => setTab("operations")}
-              className="glass-card-interactive p-5 space-y-3 cursor-pointer"
+              className="surface-card-interactive p-5 space-y-3 cursor-pointer"
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold text-txt-secondary">
@@ -571,7 +414,7 @@ export default function AdminDashboardPage() {
           {/* Two-Column Quick Overview: Recent Complaints & Companies */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Latest Customer Complaints */}
-            <div className="glass-card p-6 space-y-4">
+            <div className="surface-card p-6 space-y-4">
               <div className="flex items-center justify-between border-b border-white/10 pb-3">
                 <h2 className="text-sm font-bold text-white flex items-center gap-2">
                   <MessageSquareWarning className="w-4 h-4 text-semantic-warning" />
@@ -620,7 +463,7 @@ export default function AdminDashboardPage() {
             </div>
 
             {/* Latest Registered Companies */}
-            <div className="glass-card p-6 space-y-4">
+            <div className="surface-card p-6 space-y-4">
               <div className="flex items-center justify-between border-b border-white/10 pb-3">
                 <h2 className="text-sm font-bold text-white flex items-center gap-2">
                   <Users className="w-4 h-4 text-accent-cyan" />
@@ -676,7 +519,7 @@ export default function AdminDashboardPage() {
         <div className="space-y-6">
           {/* 4 Traffic KPIs */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="glass-card p-5 space-y-2">
+            <div className="surface-card p-5 space-y-2">
               <div className="flex items-center justify-between text-xs text-txt-secondary">
                 <span>{copy.visitors30d}</span>
                 <Users className="w-4 h-4 text-accent-cyan" />
@@ -689,7 +532,7 @@ export default function AdminDashboardPage() {
               </span>
             </div>
 
-            <div className="glass-card p-5 space-y-2">
+            <div className="surface-card p-5 space-y-2">
               <div className="flex items-center justify-between text-xs text-txt-secondary">
                 <span>{copy.pageViews30d}</span>
                 <Eye className="w-4 h-4 text-accent-violet" />
@@ -702,7 +545,7 @@ export default function AdminDashboardPage() {
               </span>
             </div>
 
-            <div className="glass-card p-5 space-y-2">
+            <div className="surface-card p-5 space-y-2">
               <div className="flex items-center justify-between text-xs text-txt-secondary">
                 <span>{copy.avgSession}</span>
                 <Clock className="w-4 h-4 text-accent-mint" />
@@ -715,7 +558,7 @@ export default function AdminDashboardPage() {
               </span>
             </div>
 
-            <div className="glass-card p-5 space-y-2">
+            <div className="surface-card p-5 space-y-2">
               <div className="flex items-center justify-between text-xs text-txt-secondary">
                 <span>{copy.signupConversion}</span>
                 <TrendingUp className="w-4 h-4 text-semantic-success" />
@@ -730,7 +573,7 @@ export default function AdminDashboardPage() {
           </div>
 
           {/* Daily Visitors Bar & Traffic Chart */}
-          <div className="glass-card p-6 space-y-5">
+          <div className="surface-card p-6 space-y-5">
             <div>
               <h2 className="text-base font-bold text-white">
                 {copy.dailyTrafficTitle}
@@ -756,7 +599,7 @@ export default function AdminDashboardPage() {
                     <div className="w-full max-w-[44px] bg-white/5 rounded-t-xl overflow-hidden flex items-end h-32">
                       <div
                         style={{ height: `${heightPct}%` }}
-                        className="w-full bg-gradient-to-t from-accent-violet to-accent-cyan rounded-t-xl transition-all group-hover:opacity-90"
+                        className="w-full bg-accent-violet rounded-t-xl transition-all group-hover:opacity-90"
                       />
                     </div>
                     <div className="text-center">
@@ -775,7 +618,7 @@ export default function AdminDashboardPage() {
 
           {/* Feature Usage Breakdown & Geographic Regions */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="glass-card p-6 space-y-4">
+            <div className="surface-card p-6 space-y-4">
               <div>
                 <h3 className="text-base font-bold text-white">
                   {copy.featureUsageTitle}
@@ -799,7 +642,7 @@ export default function AdminDashboardPage() {
                     <div className="w-full h-2 rounded-full bg-white/10 overflow-hidden">
                       <div
                         style={{ width: `${feat.usagePercent}%` }}
-                        className="h-full bg-gradient-to-r from-accent-violet to-accent-cyan rounded-full"
+                        className="h-full bg-accent-violet rounded-full"
                       />
                     </div>
                   </div>
@@ -807,7 +650,7 @@ export default function AdminDashboardPage() {
               </div>
             </div>
 
-            <div className="glass-card p-6 space-y-4">
+            <div className="surface-card p-6 space-y-4">
               <div>
                 <h3 className="text-base font-bold text-white">
                   {copy.regionsTitle}
@@ -842,7 +685,7 @@ export default function AdminDashboardPage() {
 
       {/* TAB 3: COMPANIES & CUSTOMERS DIRECTORY */}
       {activeTab === "tenants" && (
-        <div className="glass-card p-6 space-y-5">
+        <div className="surface-card p-6 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <h2 className="text-base font-bold text-white">
@@ -886,7 +729,7 @@ export default function AdminDashboardPage() {
                   value={tenantSearch}
                   onChange={(e) => setTenantSearch(e.target.value)}
                   placeholder="Search companies or emails..."
-                  className="glass-input w-full h-9 ps-9 pe-3 text-xs text-white placeholder:text-txt-muted focus:outline-none"
+                  className="field-input w-full h-9 ps-9 pe-3 text-xs text-white placeholder:text-txt-muted focus:outline-none"
                 />
               </div>
             </div>
@@ -1039,7 +882,7 @@ export default function AdminDashboardPage() {
             {filteredComplaints.map((ticket) => (
               <div
                 key={ticket.id}
-                className="glass-card p-6 space-y-4 border border-white/10"
+                className="surface-card p-6 space-y-4 border border-white/10"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/10 pb-3">
                   <div>
@@ -1111,7 +954,7 @@ export default function AdminDashboardPage() {
                         }))
                       }
                       placeholder={copy.replyPlaceholder}
-                      className="glass-input w-full p-3 text-xs text-white placeholder:text-txt-muted focus:outline-none"
+                      className="field-input w-full p-3 text-xs text-white placeholder:text-txt-muted focus:outline-none"
                     />
                     <div className="flex flex-wrap items-center justify-end gap-2.5">
                       {ticket.status === "OPEN" && (
@@ -1130,7 +973,7 @@ export default function AdminDashboardPage() {
                         type="button"
                         disabled={actionLoading === ticket.id}
                         onClick={() => handleReplyComplaint(ticket, "RESOLVED")}
-                        className="px-4 py-2 rounded-xl text-xs font-semibold glass-button-primary text-white flex items-center gap-1.5"
+                        className="px-4 py-2 rounded-xl text-xs font-semibold btn-primary text-white flex items-center gap-1.5"
                       >
                         <Check className="w-3.5 h-3.5" />
                         <span>{copy.sendReplyResolve}</span>
@@ -1148,7 +991,7 @@ export default function AdminDashboardPage() {
       {activeTab === "operations" && (
         <div className="space-y-6">
           {/* Broadcast System Announcement Form */}
-          <div className="glass-card p-6 space-y-4">
+          <div className="surface-card p-6 space-y-4">
             <div className="flex items-center gap-3 border-b border-white/10 pb-3">
               <div className="w-10 h-10 rounded-xl bg-accent-violet/20 border border-accent-violet/30 flex items-center justify-center">
                 <Megaphone className="w-5 h-5 text-accent-cyan" />
@@ -1167,7 +1010,7 @@ export default function AdminDashboardPage() {
                 value={broadcastTitle}
                 onChange={(e) => setBroadcastTitle(e.target.value)}
                 placeholder={copy.broadcastSubjectPlaceholder}
-                className="glass-input w-full h-10 px-3 text-xs text-white placeholder:text-txt-muted focus:outline-none"
+                className="field-input w-full h-10 px-3 text-xs text-white placeholder:text-txt-muted focus:outline-none"
                 required
               />
               <textarea
@@ -1175,14 +1018,14 @@ export default function AdminDashboardPage() {
                 value={broadcastMessage}
                 onChange={(e) => setBroadcastMessage(e.target.value)}
                 placeholder={copy.broadcastMsgPlaceholder}
-                className="glass-input w-full p-3 text-xs text-white placeholder:text-txt-muted focus:outline-none"
+                className="field-input w-full p-3 text-xs text-white placeholder:text-txt-muted focus:outline-none"
                 required
               />
               <div className="flex justify-end">
                 <button
                   type="submit"
                   disabled={actionLoading === "broadcast"}
-                  className="px-4 py-2.5 rounded-xl text-xs font-semibold glass-button-primary text-white flex items-center gap-2"
+                  className="px-4 py-2.5 rounded-xl text-xs font-semibold btn-primary text-white flex items-center gap-2"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>{copy.sendBroadcastBtn}</span>
@@ -1192,7 +1035,7 @@ export default function AdminDashboardPage() {
           </div>
 
           {/* Audit Logs */}
-          <div className="glass-card p-6 space-y-4">
+          <div className="surface-card p-6 space-y-4">
             <div>
               <h2 className="text-base font-bold text-white">
                 {copy.auditLogsTitle}
@@ -1226,7 +1069,7 @@ export default function AdminDashboardPage() {
       {/* Confirmation Modal for Sensitive Administrative Operations */}
       {confirmModal.isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-md p-4 animate-in fade-in duration-200">
-          <div className="w-full max-w-md rounded-2xl glass-panel border border-semantic-error/40 p-6 shadow-2xl space-y-5">
+          <div className="w-full max-w-md rounded-2xl surface-panel border border-semantic-error/40 p-6 shadow-2xl space-y-5">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-semantic-error/20 border border-semantic-error/30 flex items-center justify-center shrink-0">
                 <AlertTriangle className="w-5 h-5 text-semantic-error" />
@@ -1272,7 +1115,7 @@ export default function AdminDashboardPage() {
                 type="button"
                 onClick={handleExecuteOperation}
                 disabled={actionLoading === "execute"}
-                className="px-4 py-2 rounded-xl text-xs font-semibold glass-button-primary text-white transition flex items-center gap-1.5"
+                className="px-4 py-2 rounded-xl text-xs font-semibold btn-primary text-white transition flex items-center gap-1.5"
               >
                 {actionLoading === "execute" && (
                   <RefreshCw className="w-3.5 h-3.5 animate-spin" />

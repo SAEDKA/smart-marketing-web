@@ -5,10 +5,6 @@ import Link from "next/link";
 import React, { useState } from "react";
 import { useI18n } from "@/lib/i18n/context";
 import { useAuth } from "@/lib/auth/context";
-import { useSpotlight } from "@/lib/hooks/use-spotlight";
-import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
-import { ThemeToggle } from "@/components/layout/ThemeToggle";
-import { BrandLogo } from "@/components/layout/BrandLogo";
 import { TypewriterHeadline } from "@/components/landing/TypewriterHeadline";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
@@ -25,143 +21,16 @@ import {
   Sliders,
   TrendingUp,
 } from "lucide-react";
+import { LANDING_COPY } from "@/i18n/page-copy";
+import { SiteNavbar } from "@/components/site-navbar";
 
-const LANDING_COPY = {
-  en: {
-    navProduct: "Platform",
-    navPipeline: "How It Works",
-    navWorkflow: "Live Studio",
-    openDashboard: "Open Workspace",
-    signIn: "Sign In",
-    startFree: "Start Free Workspace",
-    heroHeadline: [
-      { text: "AI", accent: true },
-      { text: " social media " },
-      { text: "marketing", accent: true },
-      { text: " for independent businesses." },
-    ],
-    heroSubhead:
-      "Turn your product catalog and brand voice into approved Instagram Professional and Facebook Page campaigns, scheduled publications, and evidence-based SWOT intelligence in one workspace.",
-    tryStudioBtn: "Launch AI Content Studio",
-    exploreDashboardBtn: "Explore Marketing Command",
-    liveFrameTitle: "Interactive Studio Preview — Select a business to test live creation",
-    approvePreviewBtn: "Approved for Meta Schedule",
-    diagramHeading: "One brand input drives three parallel marketing lanes.",
-    diagramSub:
-      "Your brand identity and product catalog feed the AI content engine, dispatching human-approved posts to Instagram, Facebook, and the SWOT report.",
-    inputNodeTitle: "Brand & Catalog Input",
-    inputNodeSub: "Tone, audience & product media",
-    coreNodeTitle: "AI Marketing Engine",
-    coreNodeSub: "Multi-variant generation & approval gate",
-    lane1Title: "Instagram Professional",
-    lane1Sub: "Carousels, Reels captions & hashtags",
-    lane2Title: "Facebook Page",
-    lane2Sub: "Community stories & direct link CTAs",
-    lane3Title: "SWOT Intelligence",
-    lane3Sub: "Reach vs. impressions & strategic actions",
-    momentHeading: "Every campaign moves from raw product notes to verified reach.",
-    momentSub:
-      "Switch between the three core stages below to inspect how a single product entry becomes a scheduled campaign and an evidence-backed SWOT recommendation.",
-    stage1Tab: "1. Product & Brand DNA",
-    stage2Tab: "2. AI Multi-Variant Drafts",
-    stage3Tab: "3. Published & SWOT Verified",
-    ctaClosingHeading: "Run your entire social media marketing workflow in one place.",
-    ctaClosingSub:
-      "Start with your brand voice, add your first product, and generate three campaign-ready social variations in under two minutes.",
-  },
-  tr: {
-    navProduct: "Platform",
-    navPipeline: "Nasıl Çalışır",
-    navWorkflow: "Canlı Stüdyo",
-    openDashboard: "Çalışma Alanını Aç",
-    signIn: "Giriş Yap",
-    startFree: "Ücretsiz Başla",
-    heroHeadline: [
-      { text: "Bağımsız işletmeler için " },
-      { text: "yapay zeka", accent: true },
-      { text: " sosyal medya " },
-      { text: "pazarlaması", accent: true },
-      { text: "." },
-    ],
-    heroSubhead:
-      "Ürün kataloğunuzu ve marka sesinizi tek bir çalışma alanında onaylı Instagram Profesyonel ve Facebook Sayfası kampanyalarına, yayın takvimine ve kanıta dayalı SWOT analizlerine dönüştürün.",
-    tryStudioBtn: "YZ İçerik Stüdyosunu Aç",
-    exploreDashboardBtn: "Pazarlama Merkezini Keşfet",
-    liveFrameTitle: "Canlı Stüdyo Önizlemesi — Canlı üretimi denemek için bir işletme seçin",
-    approvePreviewBtn: "Meta Takvimi İçin Onaylandı",
-    diagramHeading: "Tek bir marka girdisi üç paralel pazarlama hattını besler.",
-    diagramSub:
-      "Marka kimliğiniz ve ürün kataloğunuz YZ içerik motorunu besler; insan onaylı gönderileri Instagram, Facebook ve SWOT raporuna iletir.",
-    inputNodeTitle: "Marka & Katalog Girdisi",
-    inputNodeSub: "Ton, hedef kitle ve ürün medyası",
-    coreNodeTitle: "YZ Pazarlama Motoru",
-    coreNodeSub: "Çoklu varyasyon üretimi ve onay kapısı",
-    lane1Title: "Instagram Profesyonel",
-    lane1Sub: "Kaydırmalı gönderiler ve etiketler",
-    lane2Title: "Facebook Sayfası",
-    lane2Sub: "Topluluk hikayeleri ve bağlantı çağrıları",
-    lane3Title: "SWOT İstihbaratı",
-    lane3Sub: "Erişim/gösterim analizi ve stratejik öneriler",
-    momentHeading: "Her kampanya ham ürün notlarından doğrulanmış erişime ulaşır.",
-    momentSub:
-      "Tek bir ürün kaydının nasıl planlanmış bir kampanyaya ve kanıta dayalı SWOT önerisine dönüştüğünü incelemek için aşamalar arasında geçiş yapın.",
-    stage1Tab: "1. Ürün & Marka DNA'sı",
-    stage2Tab: "2. YZ Çoklu Varyasyonları",
-    stage3Tab: "3. Yayınlandı & SWOT Doğrulandı",
-    ctaClosingHeading: "Tüm sosyal medya pazarlama sürecinizi tek merkezden yönetin.",
-    ctaClosingSub:
-      "Marka sesinizle başlayın, ilk ürününüzü ekleyin ve iki dakikadan kısa sürede kampanyaya hazır üç sosyal medya varyasyonu üretin.",
-  },
-  ar: {
-    navProduct: "المنصة",
-    navPipeline: "كيف يعمل",
-    navWorkflow: "الاستوديو الحي",
-    openDashboard: "فتح مساحة العمل",
-    signIn: "تسجيل الدخول",
-    startFree: "ابدأ مجاناً",
-    heroHeadline: [
-      { text: "تسويق", accent: true },
-      { text: " " },
-      { text: "ذكي", accent: true },
-      { text: " عبر وسائل التواصل الاجتماعي للشركات المستقلة." },
-    ],
-    heroSubhead:
-      "حوّل كتالوج منتجاتك ونبرة علامتك التجارية إلى حملات معتمدة على إنستغرام الاحترافي وصفحات فيسبوك، وجدولة نشر تلقائية، وتقارير SWOT مبنية على البيانات في مساحة عمل واحدة.",
-    tryStudioBtn: "تشغيل استوديو الذكاء الاصطناعي",
-    exploreDashboardBtn: "استكشاف مركز القيادة",
-    liveFrameTitle: "معاينة حية للاستوديو — اختر نشاطاً تجارياً لتجربة التوليد الفوري",
-    approvePreviewBtn: "معتمد لجدولة النشر",
-    diagramHeading: "مدخل واحد للعلامة التجارية يغذي ثلاثة مسارات تسويقية متوازية.",
-    diagramSub:
-      "تغذي هوية علامتك التجارية وكتالوج منتجاتك محرك توليد المحتوى الذكي، لإرسال المنشورات المعتمدة بشرياً إلى إنستغرام وفيسبوك وتقرير SWOT.",
-    inputNodeTitle: "مدخلات الهوية والمنتجات",
-    inputNodeSub: "النبرة، الجمهور، وصور المنتجات",
-    coreNodeTitle: "محرك التسويق الذكي",
-    coreNodeSub: "توليد نسخ متعددة وبوابة الاعتماد البشري",
-    lane1Title: "إنستغرام الاحترافي",
-    lane1Sub: "منشورات تفاعلية ووسوم مستهدفة",
-    lane2Title: "صفحة فيسبوك",
-    lane2Sub: "قصص العلامة التجارية وروابط الشراء",
-    lane3Title: "تقارير SWOT الذكية",
-    lane3Sub: "تحليل الوصول والظهور والتوصيات",
-    momentHeading: "كل حملة تنتقل من بيانات المنتج الأولية إلى وصول رقمي موثّق.",
-    momentSub:
-      "بدّل بين المراحل الثلاث أدناه لمعاينة كيف يتحول منتج واحد إلى حملة مجدولة وتوصية استراتيجية مدعومة بالأرقام.",
-    stage1Tab: "1. بصمة المنتج والعلامة",
-    stage2Tab: "2. مسودات الذكاء الاصطناعي",
-    stage3Tab: "3. النشر وتقرير SWOT",
-    ctaClosingHeading: "أدِر كامل منظومة التسويق الرقمي لشركتك من مكان واحد.",
-    ctaClosingSub:
-      "ابدأ بضبط نبرة علامتك التجارية، أضف منتجك الأول، وولّد ثلاث نسخ تسويقية جاهزة للنشر في أقل من دقيقتين.",
-  },
-} as const;
 
 const BUSINESS_PRESETS = [
   {
     id: "lumiere",
     brand: "Lumiere Artisan Roasters",
     category: "Specialty Coffee & Bakery",
-    tone: "LUXURY",
+    tone: "Luxury",
     productName: "Ethiopia Yirgacheffe G1 Washed",
     price: "$24.50",
     caption:
@@ -177,7 +46,7 @@ const BUSINESS_PRESETS = [
     id: "vela",
     brand: "Vela Botanical Lab",
     category: "Clean Clinical Skincare",
-    tone: "EDUCATIONAL",
+    tone: "Educational",
     productName: "Bakuchiol + Rosehip Barrier Serum",
     price: "$38.00",
     caption:
@@ -193,7 +62,7 @@ const BUSINESS_PRESETS = [
     id: "kaya",
     brand: "Kaya Ceramic Studio",
     category: "Handcrafted Tableware",
-    tone: "FRIENDLY",
+    tone: "Friendly",
     productName: "Raw Stoneware Pour-Over Set",
     price: "$64.00",
     caption:
@@ -219,57 +88,11 @@ export default function LandingPage() {
   const [activeMomentStage, setActiveMomentStage] = useState<0 | 1 | 2>(1);
   const preset = BUSINESS_PRESETS[selectedPresetIdx];
 
-  const handleSpotlightMove = useSpotlight();
-
   return (
     <div className="min-h-screen flex flex-col bg-navy-950 text-white relative overflow-x-hidden">
-      {/* Top Navigation Header */}
-      <header className="sticky top-0 z-40 h-20 glass-panel border-b border-white/10 px-4 sm:px-8">
-        <div className="max-w-7xl mx-auto h-full flex items-center justify-between gap-2 sm:gap-4">
-          <Link href="/" className="flex items-center gap-3 group">
-            <BrandLogo priority className="w-10 h-10 shadow-glow-violet group-hover:scale-105 transition-transform" />
-            <div className="hidden min-[480px]:block">
-              <span className="text-sm font-bold tracking-tight text-white block">
-                SMART MARKETING
-              </span>
-              <span className="text-[11px] text-txt-secondary hidden sm:block">
-                AI Marketing Workspace
-              </span>
-            </div>
-          </Link>
-
-          <nav className="hidden lg:flex items-center gap-7 text-xs font-medium text-txt-secondary">
-            <a href="#studio-frame" className="hover:text-white transition-colors">
-              {copy.navProduct}
-            </a>
-            <a href="#pipeline" className="hover:text-white transition-colors">
-              {copy.navPipeline}
-            </a>
-            <a href="#dealt-moment" className="hover:text-white transition-colors">
-              {copy.navWorkflow}
-            </a>
-          </nav>
-
-          <div className="flex items-center gap-2.5">
-            <LanguageSwitcher />
-            <ThemeToggle />
-            <Link href={isAuthenticated ? "/dashboard" : "/login"} className="hidden sm:block shrink-0">
-              <Button variant="secondary" size="sm" className="whitespace-nowrap">
-                {isAuthenticated ? copy.openDashboard : copy.signIn}
-              </Button>
-            </Link>
-            <Link href="/dashboard" className="shrink-0">
-              <Button
-                variant="primary"
-                size="sm"
-                className="whitespace-nowrap"
-                rightIcon={<DirectionalArrow className="w-3.5 h-3.5" />}
-              >
-                {copy.openDashboard}
-              </Button>
-            </Link>
-          </div>
-        </div>
+      {/* Top Navigation Header — the shared SiteNavbar (foundation component) */}
+      <header className="sticky top-0 z-40 surface-panel border-b border-white/10 px-3 py-4 sm:px-8">
+        <SiteNavbar />
       </header>
 
       <main className="flex-1">
@@ -284,12 +107,12 @@ export default function LandingPage() {
             <div className="lg:col-span-5 space-y-6">
               <TypewriterHeadline
                 segments={copy.heroHeadline}
-                className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.08]"
+                className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-[1.08]"
                 onDone={() => setHeroTyped(true)}
               />
 
               <p
-                className={`text-sm sm:text-base text-accent-mint leading-relaxed transition-all duration-700 ${
+                className={`text-sm sm:text-base text-txt-secondary leading-relaxed transition-all duration-700 ${
                   heroTyped
                     ? "translate-y-0 opacity-100"
                     : "translate-y-3 opacity-0"
@@ -323,8 +146,8 @@ export default function LandingPage() {
             {/* Live Interactive App-Frame (7 cols — Shows real product UI working on real data) */}
             <div className="lg:col-span-7">
               <div
-                onMouseMove={handleSpotlightMove}
-                className="rounded-[26px] glass-panel glass-spotlight p-5 sm:p-6 border border-white/15 shadow-2xl space-y-5"
+               
+                className="rounded-[26px] surface-panel p-5 sm:p-6 border border-white/15 shadow-2xl space-y-5"
               >
                 {/* App Frame Top Bar + Preset Selector */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/10 relative z-10">
@@ -345,7 +168,7 @@ export default function LandingPage() {
                         onClick={() => setSelectedPresetIdx(idx)}
                         className={`px-3 py-1 rounded-full text-xs font-semibold transition-all ${
                           selectedPresetIdx === idx
-                            ? "bg-accent-violet text-navy-950 shadow-glow-violet"
+                            ? "bg-accent-violet text-navy-950"
                             : "bg-white/5 text-txt-secondary hover:text-white border border-white/10"
                         }`}
                       >
@@ -473,12 +296,12 @@ export default function LandingPage() {
           </div>
 
           <div
-            onMouseMove={handleSpotlightMove}
-            className="rounded-[26px] glass-panel glass-spotlight p-6 sm:p-10 border border-white/15"
+           
+            className="rounded-[26px] surface-panel p-6 sm:p-10 border border-white/15"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center relative z-10">
               {/* 1. Input Node (3 cols) */}
-              <div className="lg:col-span-3 glass-card p-5 space-y-3">
+              <div className="lg:col-span-3 surface-card p-5 space-y-3">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-accent-violet/15 border border-accent-violet/30 flex items-center justify-center text-accent-violet">
                     <Sliders className="w-5 h-5" />
@@ -517,9 +340,9 @@ export default function LandingPage() {
               </div>
 
               {/* 2. Main Processor Hub (3 cols) */}
-              <div className="lg:col-span-3 glass-card p-6 border-accent-violet/40 space-y-3">
+              <div className="lg:col-span-3 surface-card p-6 border-accent-violet/40 space-y-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-accent-violet to-accent-cyan flex items-center justify-center text-navy-950 shadow-glow-violet">
+                  <div className="w-11 h-11 rounded-2xl bg-accent-violet flex items-center justify-center text-navy-950">
                     <Sparkles className="w-5 h-5" />
                   </div>
                   <div>
@@ -575,7 +398,7 @@ export default function LandingPage() {
               <div className="lg:col-span-4 space-y-3">
                 <Link
                   href="/integrations"
-                  className="glass-card-interactive p-4 flex items-center justify-between gap-3 block"
+                  className="surface-card-interactive p-4 flex items-center justify-between gap-3 block"
                 >
                   <div className="flex items-center gap-3">
                     <div className="w-9 h-9 rounded-xl bg-accent-violet/15 text-accent-violet flex items-center justify-center">
@@ -595,7 +418,7 @@ export default function LandingPage() {
 
                 <Link
                   href="/integrations"
-                  className="glass-card-interactive p-4 flex items-center justify-between gap-3 block"
+                  className="surface-card-interactive p-4 flex items-center justify-between gap-3 block"
                 >
                   <div className="flex items-center gap-3">
                     <div className="w-9 h-9 rounded-xl bg-accent-cyan/15 text-accent-cyan flex items-center justify-center">
@@ -613,25 +436,6 @@ export default function LandingPage() {
                   <DirectionalArrow className="w-4 h-4 text-txt-muted" />
                 </Link>
 
-                <Link
-                  href="/reports"
-                  className="glass-card-interactive p-4 flex items-center justify-between gap-3 block"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-xl bg-accent-mint/15 text-accent-mint flex items-center justify-center">
-                      <BarChart3 className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <h4 className="text-xs sm:text-sm font-bold text-white">
-                        {copy.lane3Title}
-                      </h4>
-                      <p className="text-[11px] text-txt-secondary">
-                        {copy.lane3Sub}
-                      </p>
-                    </div>
-                  </div>
-                  <DirectionalArrow className="w-4 h-4 text-txt-muted" />
-                </Link>
               </div>
             </div>
           </div>
@@ -661,7 +465,7 @@ export default function LandingPage() {
                     onClick={() => setActiveMomentStage(idx as 0 | 1 | 2)}
                     className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
                       activeMomentStage === idx
-                        ? "bg-accent-violet text-navy-950 shadow-glow-violet"
+                        ? "bg-accent-violet text-navy-950"
                         : "text-txt-secondary hover:text-white"
                     }`}
                   >
@@ -672,7 +476,7 @@ export default function LandingPage() {
             </div>
           </div>
 
-          <div className="rounded-[26px] glass-panel p-6 sm:p-10 border border-white/15">
+          <div className="rounded-[26px] surface-panel p-6 sm:p-10 border border-white/15">
             {activeMomentStage === 0 && (
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 animate-in fade-in duration-200">
                 <div className="space-y-2 border-b md:border-b-0 md:border-e border-white/10 pb-4 md:pb-0 md:pe-6">
@@ -786,11 +590,6 @@ export default function LandingPage() {
                       Evidence-Backed Action Plan
                     </h3>
                   </div>
-                  <Link href="/reports">
-                    <Button variant="primary" size="sm" rightIcon={<DirectionalArrow className="w-3.5 h-3.5" />}>
-                      Open SWOT Report
-                    </Button>
-                  </Link>
                 </div>
               </div>
             )}
@@ -799,7 +598,7 @@ export default function LandingPage() {
 
         {/* CLOSING CTA SECTION */}
         <section className="max-w-7xl mx-auto px-4 sm:px-8 py-16">
-          <div className="rounded-[26px] glass-panel p-8 sm:p-12 border border-white/15 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="rounded-[26px] surface-panel p-8 sm:p-12 border border-white/15 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
             <div className="max-w-2xl space-y-3">
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
                 {copy.ctaClosingHeading}
@@ -835,16 +634,10 @@ export default function LandingPage() {
           </p>
           <div className="flex items-center gap-5">
             <Link href="/dashboard" className="hover:text-white transition-colors">
-              Marketing Command
+              Dashboard
             </Link>
             <Link href="/content-studio" className="hover:text-white transition-colors">
-              AI Studio
-            </Link>
-            <Link href="/analytics" className="hover:text-white transition-colors">
-              Analytics
-            </Link>
-            <Link href="/reports" className="hover:text-white transition-colors">
-              SWOT Reports
+              Content Studio
             </Link>
           </div>
         </div>

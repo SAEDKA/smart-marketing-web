@@ -134,7 +134,7 @@ export default function ReportsPage() {
                 style={{
                   width: `${(report.publishedPostsCount / 3) * 100}%`,
                 }}
-                className="h-full bg-gradient-to-r from-amber-500 to-violet-500 rounded-full"
+                className="h-full bg-accent-violet rounded-full"
               />
             </div>
           </div>

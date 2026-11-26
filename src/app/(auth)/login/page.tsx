@@ -43,11 +43,7 @@ export default function LoginPage() {
     setIsLoading(true);
     try {
       await login({ email: email.trim(), password });
-      if (email.trim().toLowerCase().includes("admin")) {
-        router.push("/admin");
-      } else {
-        router.push("/dashboard");
-      }
+      router.push("/dashboard");
     } catch (err: unknown) {
       const apiErr = err as ApiErrorShape;
       setApiError(apiErr.message || t.common.errorOccurred);
@@ -79,9 +75,9 @@ export default function LoginPage() {
 
   return (
     <div className="w-full max-w-md animate-in fade-in zoom-in-95 duration-300">
-      <Card className="glass-panel border-white/15 shadow-2xl p-6 sm:p-8">
+      <Card className="surface-panel border-white/15 shadow-2xl p-6 sm:p-8">
         <CardHeader className="text-center pb-6">
-          <BrandLogo className="w-12 h-12 mx-auto mb-3 block shadow-glow-violet" />
+          <BrandLogo className="w-12 h-12 mx-auto mb-3 block" />
           <CardTitle className="text-xl sm:text-2xl font-bold tracking-tight text-white">
             {t.auth.loginTitle}
           </CardTitle>

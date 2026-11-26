@@ -458,7 +458,7 @@ export default function ProductsPage() {
                 onChange={(e) =>
                   setStatusFilter(e.target.value as ProductStatus | "ALL")
                 }
-                className="glass-input w-full h-11 px-3 text-xs text-white bg-navy-900 focus:outline-none"
+                className="field-input w-full h-11 px-3 text-xs text-white bg-navy-900 focus:outline-none"
               >
                 <option value="ALL">{t.products.filterAll}</option>
                 <option value="ACTIVE">{t.products.filterActive}</option>
@@ -472,7 +472,7 @@ export default function ProductsPage() {
               <select
                 value={categoryFilter}
                 onChange={(e) => setCategoryFilter(e.target.value)}
-                className="glass-input w-full h-11 px-3 text-xs text-white bg-navy-900 focus:outline-none"
+                className="field-input w-full h-11 px-3 text-xs text-white bg-navy-900 focus:outline-none"
               >
                 <option value="ALL">{t.products.allCategories}</option>
                 {availableCategories.map((cat) => (
@@ -491,7 +491,7 @@ export default function ProductsPage() {
                 title={t.products.cardView}
                 className={`p-2 rounded-lg transition-colors ${
                   viewMode === "card"
-                    ? "bg-accent-violet/20 text-white shadow-glow-violet/20"
+                    ? "bg-accent-violet/20 text-white"
                     : "text-txt-muted hover:text-white"
                 }`}
               >
@@ -503,7 +503,7 @@ export default function ProductsPage() {
                 title={t.products.tableView}
                 className={`p-2 rounded-lg transition-colors ${
                   viewMode === "table"
-                    ? "bg-accent-violet/20 text-white shadow-glow-violet/20"
+                    ? "bg-accent-violet/20 text-white"
                     : "text-txt-muted hover:text-white"
                 }`}
               >
@@ -583,18 +583,10 @@ export default function ProductsPage() {
               >
                 {/* Media Preview Area */}
                 <div>
-                  <div className="relative h-48 rounded-2xl bg-gradient-to-br from-navy-900 via-navy-800 to-navy-950 border border-white/15 overflow-hidden mb-4 flex items-center justify-center text-txt-muted">
-                    <div
-                      className="absolute -top-10 -end-10 w-36 h-36 rounded-full bg-accent-violet/25 blur-2xl pointer-events-none"
-                      aria-hidden="true"
-                    />
-                    <div
-                      className="absolute -bottom-10 -start-10 w-36 h-36 rounded-full bg-accent-cyan/20 blur-2xl pointer-events-none"
-                      aria-hidden="true"
-                    />
+                  <div className="relative h-48 rounded-2xl bg-navy-900 border border-white/15 overflow-hidden mb-4 flex items-center justify-center text-txt-muted">
                     {primaryMedia ? (
                       <div className="relative z-10 w-full h-full flex flex-col items-center justify-center p-4 text-center">
-                        <div className="w-14 h-14 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center mb-2.5 shadow-glow-violet group-hover:scale-105 transition-transform">
+                        <div className="w-14 h-14 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center mb-2.5">
                           <ShoppingBag className="w-7 h-7 text-accent-cyan" />
                         </div>
                         <span className="text-xs font-semibold text-white truncate max-w-full">
@@ -915,7 +907,7 @@ export default function ProductsPage() {
               <select
                 value={formStatus}
                 onChange={(e) => setFormStatus(e.target.value as ProductStatus)}
-                className="glass-input w-full h-11 px-3 text-xs text-white bg-navy-900 focus:outline-none"
+                className="field-input w-full h-11 px-3 text-xs text-white bg-navy-900 focus:outline-none"
               >
                 <option value="ACTIVE">ACTIVE</option>
                 <option value="DRAFT">DRAFT</option>
@@ -1014,7 +1006,7 @@ export default function ProductsPage() {
                 {selectedProduct?.media.map((med, idx) => (
                   <div
                     key={med.id}
-                    className="p-3 rounded-2xl glass-card flex items-center justify-between gap-3 text-xs"
+                    className="p-3 rounded-2xl surface-card flex items-center justify-between gap-3 text-xs"
                   >
                     {/* Media Thumbnail & Meta */}
                     <div className="flex items-center gap-3 min-w-0">

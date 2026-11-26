@@ -15,45 +15,8 @@ import {
   Sliders,
   BarChart3,
 } from "lucide-react";
+import { AUTH_SHOWCASE_COPY } from "@/i18n/page-copy";
 
-const AUTH_SHOWCASE_COPY = {
-  en: {
-    headline: "From brand voice to verified social reach in one workspace.",
-    subhead:
-      "Connect your product catalog, create multi-channel campaigns in AI Studio, approve with confidence, and track evidence-based SWOT insights.",
-    liveCardTitle: "Lumiere Artisan Roasters • AI Campaign Preview",
-    approvedBadge: "Human Approved",
-    captionSample:
-      "Delicate floral notes of jasmine blossom and bergamot citrus in our washed Ethiopia Yirgacheffe G1 micro-lot — roasted fresh every Tuesday in Istanbul.",
-    metric1Label: "30d Audience Reach",
-    metric2Label: "Avg. Engagement Rate",
-    metric3Label: "SWOT Benchmark Lift",
-  },
-  tr: {
-    headline: "Marka sesinden doğrulanmış sosyal medya erişimine tek merkez.",
-    subhead:
-      "Ürün kataloğunuzu bağlayın, YZ Stüdyosunda çok kanallı kampanyalar üretin, güvenle onaylayın ve kanıta dayalı SWOT analizlerini takip edin.",
-    liveCardTitle: "Lumiere Artisan Roasters • YZ Kampanya Önizlemesi",
-    approvedBadge: "İnsan Onaylı",
-    captionSample:
-      "Yıkanmış Etiyopya Yirgacheffe G1 mikro-lotumuzda yasemin çiçeği ve bergamot narenciye notaları — İstanbul'da her Salı taze kavrulur.",
-    metric1Label: "30G Kitle Erişimi",
-    metric2Label: "Ort. Etkileşim Oranı",
-    metric3Label: "SWOT Kıyaslama Artışı",
-  },
-  ar: {
-    headline: "من نبرة العلامة التجارية إلى الوصول الرقمي الموثّق في منصة واحدة.",
-    subhead:
-      "اربط كتالوج منتجاتك، ولّد حملات متعددة القنوات في استوديو الذكاء الاصطناعي، اعتمد المنشورات بثقة، وتابع تقارير SWOT المبنية على الأرقام.",
-    liveCardTitle: "Lumiere Artisan Roasters • معاينة حملة الذكاء الاصطناعي",
-    approvedBadge: "معتمد بشرياً",
-    captionSample:
-      "إيحاءات زهر الياسمين والبرغموت في محصول قهوة إثيوبيا ييرغاتشيفي المختصة — تحميص طازج بكميات صغيرة كل ثلاثاء.",
-    metric1Label: "وصول الجمهور (30 يوماً)",
-    metric2Label: "متوسط معدل التفاعل",
-    metric3Label: "نمو الأداء حسب SWOT",
-  },
-} as const;
 
 export default function AuthLayout({
   children,
@@ -68,7 +31,7 @@ export default function AuthLayout({
       {/* Top Header with Brand, Theme Switcher, and Language Switcher */}
       <header className="w-full max-w-7xl mx-auto flex items-center justify-between py-2 relative z-10">
         <Link href="/" className="flex items-center gap-2.5 group">
-          <BrandLogo className="w-9 h-9 shadow-glow-violet group-hover:scale-105 transition-transform" />
+          <BrandLogo className="w-9 h-9" />
           <div>
             <span className="text-sm font-bold tracking-tight text-white block">
               {t.meta.appName}
@@ -91,7 +54,7 @@ export default function AuthLayout({
 
         {/* Right/End Column: Live Interactive AI Marketing Showcase (Desktop) */}
         <div className="hidden lg:flex lg:col-span-7 flex-col justify-center">
-          <div className="rounded-[26px] glass-panel border border-white/15 p-8 space-y-7 shadow-2xl">
+          <div className="rounded-[26px] surface-panel border border-white/15 p-8 space-y-7 shadow-2xl">
             <div className="space-y-3">
               <h2 className="text-2xl xl:text-3xl font-bold tracking-tight text-white leading-tight">
                 {showcase.headline}

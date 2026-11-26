@@ -5,7 +5,6 @@ import Link from "next/link";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth/context";
-import { useSpotlight } from "@/lib/hooks/use-spotlight";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
 import { GettingStartedCard } from "@/components/dashboard/GettingStartedCard";
 import { useI18n } from "@/lib/i18n/context";
@@ -50,138 +49,8 @@ import {
   Lock,
   X,
 } from "lucide-react";
+import { DASHBOARD_COPY } from "@/i18n/page-copy";
 
-const DASHBOARD_COPY = {
-  en: {
-    assistantPlaceholder:
-      "Ask your AI Marketing Assistant: e.g. 'Create an Instagram launch post for Ethiopia Yirgacheffe with a luxury tone'...",
-    generateNowBtn: "Generate in Studio",
-    quickPromptsLabel: "Suggested Campaign Prompts:",
-    prompts: [
-      "Promote Ethiopia Yirgacheffe G1 micro-lot harvest",
-      "Weekend artisanal sourdough & pour-over pairing",
-      "Behind-the-scenes small-batch roasting story",
-    ],
-    workflowTitle: "Smart Marketing Pipeline",
-    workflowSubtitle:
-      "Live data flow from your brand identity and catalog through the AI content engine to Meta channels and SWOT reports",
-    stages: {
-      brand: "Brand Identity",
-      products: "Product Catalog",
-      campaigns: "Campaigns",
-      studio: "AI Studio",
-      approval: "Review & Approve",
-      calendar: "Publishing",
-      swot: "SWOT Insights",
-    },
-    activeCampaignsTitle: "Active Marketing Campaigns",
-    activeCampaignsDesc:
-      "Live multi-channel campaigns across Instagram Professional and Facebook Pages",
-    newCampaignBtn: "New Campaign",
-    contentQueueTitle: "Content Approval & Publishing Queue",
-    contentQueueDesc:
-      "AI-generated variations awaiting human review or scheduled for publication",
-    reviewAllBtn: "Open Approval Desk",
-    brandSnapshotTitle: "Brand Voice & Audience Profile",
-    editBrandBtn: "Configure Brand",
-    connectedChannelsTitle: "Connected Meta Channels",
-    manageChannelsBtn: "Manage Integrations",
-    swotHighlightTitle: "Top AI Strategic Recommendation",
-    swotHighlightText:
-      "Instagram carousel posts featuring single-origin tasting notes achieved 4.82% engagement (+31% above benchmark). Schedule 2 additional educational posts this week.",
-    viewFullSwotBtn: "View Full SWOT Report",
-    clicksLabel: "Link Clicks & Traffic",
-    emptyTitle: "Your workspace is empty — for now",
-    emptyDesc:
-      "Everything you create will appear here: your products, campaigns, posts and results. Follow the steps above to set up your company and create your first ad.",
-  },
-  tr: {
-    assistantPlaceholder:
-      "YZ Pazarlama Asistanınıza sorun: örn. 'Etiyopya Yirgacheffe için lüks tonda bir Instagram lansman gönderisi oluştur'...",
-    generateNowBtn: "Stüdyoda Üret",
-    quickPromptsLabel: "Önerilen Kampanya Komutları:",
-    prompts: [
-      "Etiyopya Yirgacheffe G1 mikro-lot hasadını tanıt",
-      "Hafta sonu ekşi mayalı ekmek ve filtre kahve eşleşmesi",
-      "Sahne arkası butik kahve kavurma hikayesi",
-    ],
-    workflowTitle: "Akıllı Pazarlama Hattı",
-    workflowSubtitle:
-      "Marka kimliğiniz ve ürün kataloğunuzdan YZ içerik motoruna, Meta kanallarına ve SWOT raporlarına canlı veri akışı",
-    stages: {
-      brand: "Marka Kimliği",
-      products: "Ürün Kataloğu",
-      campaigns: "Kampanyalar",
-      studio: "YZ Stüdyosu",
-      approval: "İnceleme & Onay",
-      calendar: "Yayın Takvimi",
-      swot: "SWOT Analizi",
-    },
-    activeCampaignsTitle: "Aktif Pazarlama Kampanyaları",
-    activeCampaignsDesc:
-      "Instagram Profesyonel ve Facebook Sayfalarında yayında olan kampanyalar",
-    newCampaignBtn: "Yeni Kampanya",
-    contentQueueTitle: "İçerik Onay ve Yayın Kuyruğu",
-    contentQueueDesc:
-      "İnsan onayı bekleyen veya yayın için planlanmış YZ içerik varyasyonları",
-    reviewAllBtn: "Onay Masasını Aç",
-    brandSnapshotTitle: "Marka Sesi ve Hedef Kitle Profili",
-    editBrandBtn: "Markayı Düzenle",
-    connectedChannelsTitle: "Bağlı Meta Kanalları",
-    manageChannelsBtn: "Kanalları Yönet",
-    swotHighlightTitle: "Öne Çıkan YZ Stratejik Önerisi",
-    swotHighlightText:
-      "Tadım notlarını içeren Instagram kaydırmalı gönderileri %4,82 etkileşim oranına ulaştı (ortalamanın %31 üzerinde). Bu hafta 2 eğitici gönderi daha planlayın.",
-    viewFullSwotBtn: "Tam SWOT Raporunu Gör",
-    clicksLabel: "Bağlantı Tıklamaları",
-    emptyTitle: "Çalışma alanınız şimdilik boş",
-    emptyDesc:
-      "Oluşturduğunuz her şey burada görünecek: ürünleriniz, kampanyalarınız, gönderileriniz ve sonuçlarınız. Şirketinizi kurmak ve ilk reklamınızı oluşturmak için yukarıdaki adımları izleyin.",
-  },
-  ar: {
-    assistantPlaceholder:
-      "اطلب من مساعد التسويق الذكي: مثلاً 'أنشئ منشور إطلاق على إنستغرام لقهوة إثيوبيا ييرغاتشيفي بنبرة فاخرة'...",
-    generateNowBtn: "توليد في الاستوديو",
-    quickPromptsLabel: "أفكار حملات مقترحة:",
-    prompts: [
-      "الترويج لمحصول قهوة إثيوبيا ييرغاتشيفي المختصة",
-      "عرض نهاية الأسبوع: خبز الساوردو الحرفي مع القهوة المقطرة",
-      "قصة من خلف الكواليس لتحميص القهوة بكميات صغيرة",
-    ],
-    workflowTitle: "مسار التسويق الذكي",
-    workflowSubtitle:
-      "تدفق حي للبيانات من هوية العلامة التجارية والمنتجات عبر محرك الذكاء الاصطناعي إلى قنوات ميتا وتقارير SWOT",
-    stages: {
-      brand: "هوية العلامة",
-      products: "المنتجات",
-      campaigns: "الحملات",
-      studio: "استوديو الذكاء",
-      approval: "الاعتماد البشري",
-      calendar: "جدولة النشر",
-      swot: "تقارير SWOT",
-    },
-    activeCampaignsTitle: "الحملات التسويقية النشطة",
-    activeCampaignsDesc:
-      "الحملات الجارية حالياً عبر حسابات إنستغرام الاحترافية وصفحات فيسبوك",
-    newCampaignBtn: "حملة جديدة",
-    contentQueueTitle: "طابور مراجعة وجدولة المحتوى",
-    contentQueueDesc:
-      "منشورات مولّدة بالذكاء الاصطناعي بانتظار المراجعة أو مجدولة للنشر التلقائي",
-    reviewAllBtn: "فتح مكتب الاعتماد",
-    brandSnapshotTitle: "نبرة العلامة التجارية والجمهور",
-    editBrandBtn: "تعديل الهوية",
-    connectedChannelsTitle: "قنوات ميتا المتصلة",
-    manageChannelsBtn: "إدارة القنوات",
-    swotHighlightTitle: "أهم توصية استراتيجية من الذكاء الاصطناعي",
-    swotHighlightText:
-      "حققت منشورات إنستغرام التفاعلية حول إيحاءات القهوة المختصة معدل تفاعل 4.82% (+31% أعلى من المعيار). ننصح بجدولة منشورين تعليميين إضافيين هذا الأسبوع.",
-    viewFullSwotBtn: "عرض تقرير SWOT الكامل",
-    clicksLabel: "نقرات الروابط والزيارات",
-    emptyTitle: "مساحة عملك فاضية — لحد هلأ",
-    emptyDesc:
-      "كل شي بتعمله بيظهر هون: منتجاتك وحملاتك ومنشوراتك ونتائجك. اتبع الخطوات اللي فوق لتجهيز شركتك وإنشاء أول إعلان إلك.",
-  },
-} as const;
 
 const DEFAULT_METRICS: AnalyticsMetricSummary = {
   reach: 18420,
@@ -248,7 +117,6 @@ export default function DashboardPage() {
   // never data sections built from placeholder state.
   const [loaded, setLoaded] = useState(false);
 
-
   useEffect(() => {
     async function loadWorkspaceOverview() {
       try {
@@ -285,8 +153,6 @@ export default function DashboardPage() {
     posts.length > 0 ||
     accounts.length > 0 ||
     metrics.reach > 0;
-
-  const handleSpotlightMove = useSpotlight();
 
   const handleAssistantSubmit = useCallback(
     (e: React.FormEvent) => {
@@ -334,14 +200,6 @@ export default function DashboardPage() {
       href: "/calendar",
       icon: Calendar,
     },
-    {
-      label: copy.stages.swot,
-      value: posts.some((p) => p.status === "PUBLISHED")
-        ? "SWOT Ready"
-        : "Not yet",
-      href: "/reports",
-      icon: FileText,
-    },
     ],
     // Icons and hrefs are module constants; only these values vary.
     [copy, company.communicationTone, products, campaigns, posts, accounts]
@@ -352,7 +210,7 @@ export default function DashboardPage() {
   if (!user) {
     return (
       <div className="space-y-7 animate-in fade-in duration-300">
-        <section className="glass-panel rounded-[26px] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-5">
+        <section className="surface-panel rounded-[26px] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-5">
           <span className="w-12 h-12 rounded-full bg-accent-cyan/15 border border-accent-cyan/30 flex items-center justify-center shrink-0">
             <Lock className="w-6 h-6 text-accent-cyan" />
           </span>
@@ -367,13 +225,13 @@ export default function DashboardPage() {
           <div className="flex items-center gap-2.5 shrink-0">
             <Link
               href="/login"
-              className="inline-flex items-center h-10 px-4 rounded-[12px] glass-button-secondary text-xs font-semibold text-white"
+              className="inline-flex items-center h-10 px-4 rounded-[12px] btn-secondary text-xs font-semibold text-white"
             >
               {t.access.signInCta}
             </Link>
             <Link
               href="/register"
-              className="inline-flex items-center h-10 px-4 rounded-[12px] glass-button-primary text-xs font-semibold text-white"
+              className="inline-flex items-center h-10 px-4 rounded-[12px] btn-primary text-xs font-semibold text-white"
             >
               {t.access.registerCta}
             </Link>
@@ -409,7 +267,7 @@ export default function DashboardPage() {
 
       {/* While the overview loads: card + a plain loading panel only */}
       {!loaded && (
-        <section className="glass-panel rounded-[26px] p-6 sm:p-8">
+        <section className="surface-panel rounded-[26px] p-6 sm:p-8">
           <p className="text-sm text-txt-secondary">{t.common.loading}</p>
         </section>
       )}
@@ -417,7 +275,7 @@ export default function DashboardPage() {
       {/* Loaded but the company has done nothing yet: an honest empty
           state instead of demo numbers from another workspace */}
       {loaded && !hasActivity && (
-        <section className="glass-panel rounded-[26px] p-6 sm:p-8 flex flex-col items-center text-center gap-3">
+        <section className="surface-panel rounded-[26px] p-6 sm:p-8 flex flex-col items-center text-center gap-3">
           <span className="w-12 h-12 rounded-full bg-accent-violet/15 border border-accent-violet/30 flex items-center justify-center">
             <Sparkles className="w-6 h-6 text-accent-violet" />
           </span>
@@ -435,14 +293,9 @@ export default function DashboardPage() {
 
       {/* 1. AI Marketing Assistant Command Center Hero with Cursor Spotlight */}
       <section
-        onMouseMove={handleSpotlightMove}
-        className="relative overflow-hidden rounded-[26px] glass-panel glass-spotlight p-6 sm:p-8"
+       
+        className="relative overflow-hidden rounded-[26px] surface-panel p-6 sm:p-8"
       >
-        <div
-          className="absolute -top-24 -end-24 w-96 h-96 rounded-full bg-gradient-to-br from-accent-violet/25 via-accent-indigo/15 to-accent-cyan/20 blur-3xl pointer-events-none"
-          aria-hidden="true"
-        />
-
         <div className="relative z-10 space-y-6">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div className="space-y-2">
@@ -474,15 +327,6 @@ export default function DashboardPage() {
                   {t.nav.calendar}
                 </Button>
               </Link>
-              <Link href="/reports">
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  leftIcon={<FileText className="w-4 h-4 text-accent-mint" />}
-                >
-                  {t.nav.reports}
-                </Button>
-              </Link>
             </div>
           </div>
 
@@ -492,7 +336,7 @@ export default function DashboardPage() {
             className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 p-2 rounded-[16px] bg-navy-950/75 border border-white/15 shadow-inner"
           >
             <div className="flex items-center gap-3 flex-1 px-3 py-1.5">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-accent-violet to-accent-cyan flex items-center justify-center shrink-0 shadow-glow-violet">
+              <div className="w-9 h-9 rounded-xl bg-accent-violet flex items-center justify-center shrink-0">
                 <Wand2 className="w-4 h-4 text-navy-950" />
               </div>
               <input
@@ -538,10 +382,9 @@ export default function DashboardPage() {
 
       {/* 2. Executive KPI Strip (Animated Count-Up + Area Sparklines) */}
       <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <Link
-          href="/analytics"
-          onMouseMove={handleSpotlightMove}
-          className="glass-card-interactive glass-spotlight p-5 flex flex-col justify-between space-y-4"
+        <div
+         
+          className="surface-card-interactive p-5 flex flex-col justify-between space-y-4"
         >
           <div className="flex items-center justify-between relative z-10">
             <span className="text-xs font-semibold text-txt-secondary">
@@ -580,12 +423,12 @@ export default function DashboardPage() {
               />
             </svg>
           </div>
-        </Link>
+        
+        </div>
 
-        <Link
-          href="/analytics"
-          onMouseMove={handleSpotlightMove}
-          className="glass-card-interactive glass-spotlight p-5 flex flex-col justify-between space-y-4"
+        <div
+         
+          className="surface-card-interactive p-5 flex flex-col justify-between space-y-4"
         >
           <div className="flex items-center justify-between relative z-10">
             <span className="text-xs font-semibold text-txt-secondary">
@@ -625,12 +468,12 @@ export default function DashboardPage() {
               />
             </svg>
           </div>
-        </Link>
+        
+        </div>
 
-        <Link
-          href="/analytics"
-          onMouseMove={handleSpotlightMove}
-          className="glass-card-interactive glass-spotlight p-5 flex flex-col justify-between space-y-4"
+        <div
+         
+          className="surface-card-interactive p-5 flex flex-col justify-between space-y-4"
         >
           <div className="flex items-center justify-between relative z-10">
             <span className="text-xs font-semibold text-txt-secondary">
@@ -670,12 +513,12 @@ export default function DashboardPage() {
               />
             </svg>
           </div>
-        </Link>
+        
+        </div>
 
-        <Link
-          href="/analytics"
-          onMouseMove={handleSpotlightMove}
-          className="glass-card-interactive glass-spotlight p-5 flex flex-col justify-between space-y-4"
+        <div
+         
+          className="surface-card-interactive p-5 flex flex-col justify-between space-y-4"
         >
           <div className="flex items-center justify-between relative z-10">
             <span className="text-xs font-semibold text-txt-secondary">
@@ -714,13 +557,14 @@ export default function DashboardPage() {
               />
             </svg>
           </div>
-        </Link>
+        
+        </div>
       </section>
 
       {/* 3. End-to-End Marketing Workflow Pipeline + Pulsing Vector Line */}
       <Card
-        onMouseMove={handleSpotlightMove}
-        className="p-6 glass-spotlight"
+       
+        className="p-6"
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-white/10 relative z-10">
           <div>
@@ -936,38 +780,8 @@ export default function DashboardPage() {
           </Card>
         </div>
 
-        {/* Right Column (5 cols): Brand Profile, Meta Channels & SWOT Insight */}
+        {/* Right Column (5 cols): Brand Profile & Meta Channels */}
         <div className="lg:col-span-5 space-y-6">
-          {/* Top AI Strategic Recommendation (SWOT Highlight) */}
-          <Card className="p-6 border-accent-violet/30">
-            <div className="flex items-start gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-accent-violet to-accent-cyan flex items-center justify-center shrink-0 shadow-glow-violet">
-                <Lightbulb className="w-5 h-5 text-navy-950" />
-              </div>
-              <div className="space-y-2">
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="text-sm sm:text-base font-bold text-white">
-                    {copy.swotHighlightTitle}
-                  </h3>
-                  <Badge variant="cyan" size="sm">
-                    AI Insight
-                  </Badge>
-                </div>
-                <p className="text-xs sm:text-sm text-txt-secondary leading-relaxed">
-                  {copy.swotHighlightText}
-                </p>
-                <div className="pt-2">
-                  <Link
-                    href="/reports"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-cyan hover:text-white transition-colors"
-                  >
-                    <span>{copy.viewFullSwotBtn}</span>
-                    <DirectionalArrow className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </Card>
 
           {/* Brand Voice & Audience Profile */}
           <Card className="p-6">

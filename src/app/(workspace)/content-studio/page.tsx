@@ -5,7 +5,6 @@ import Link from "next/link";
 import React, { useState, useEffect, useRef } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useI18n } from "@/lib/i18n/context";
-import { useSpotlight } from "@/lib/hooks/use-spotlight";
 import { aiApi } from "@/lib/api/ai.api";
 import { campaignsApi } from "@/lib/api/campaigns.api";
 import { productsApi } from "@/lib/api/products.api";
@@ -25,6 +24,7 @@ import { Textarea } from "@/components/ui/Textarea";
 import { Badge } from "@/components/ui/Badge";
 import {
   Sparkles,
+  PenLine,
   Instagram,
   Facebook,
   CheckCircle2,
@@ -54,6 +54,17 @@ import {
 
 type DevicePreviewFormat = "FEED" | "STORY" | "CAROUSEL";
 
+function StepTitle({ n, children }: { n: number; children: React.ReactNode }) {
+  return (
+    <div className="flex items-center gap-2.5 pt-1">
+      <span className="w-6 h-6 rounded-full bg-accent-violet text-white text-[11px] font-bold flex items-center justify-center shrink-0">
+        {n}
+      </span>
+      <h3 className="text-xs font-bold text-white">{children}</h3>
+    </div>
+  );
+}
+
 export default function ContentStudioPage() {
   const { t } = useI18n();
   const searchParams = useSearchParams();
@@ -73,7 +84,7 @@ export default function ContentStudioPage() {
   const [selectedTone, setSelectedTone] =
     useState<CommunicationTone>("LUXURY");
   const [customPrompt, setCustomPrompt] = useState("");
-  const [productSectionOpen, setProductSectionOpen] = useState(false);
+  const [advancedOpen, setAdvancedOpen] = useState(false);
 
   // Generation status (WEB-02-05: honest job states: idle, queued, processing, completed, failed)
   const [generationState, setGenerationState] = useState<
@@ -127,7 +138,6 @@ export default function ContentStudioPage() {
   const [isSaved, setIsSaved] = useState<boolean>(false);
 
   // Spotlight cursor tracker
-  const handleSpotlightMove = useSpotlight();
 
   // Load campaigns and products on mount
   useEffect(() => {
@@ -296,8 +306,8 @@ export default function ContentStudioPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Column: AI Configuration Panel (5 cols on Desktop) */}
         <Card
-          onMouseMove={handleSpotlightMove}
-          className="lg:col-span-5 glass-panel glass-spotlight border-white/15 shadow-2xl p-6 space-y-5"
+         
+          className="lg:col-span-5 surface-panel border-white/15 shadow-2xl p-6 space-y-5"
         >
           <div className="flex items-center justify-between border-b border-white/10 pb-3">
             <h2 className="text-sm font-bold text-white flex items-center gap-2">
@@ -308,6 +318,9 @@ export default function ContentStudioPage() {
               AI Assistant
             </Badge>
           </div>
+
+          {/* Step 1: the idea — describe the ad, add a photo if you have one */}
+          <StepTitle n={1}>{t.studio.step1Title}</StepTitle>
 
           {/* The idea comes first: describe the ad in your own words */}
           <Textarea
@@ -388,74 +401,8 @@ export default function ContentStudioPage() {
             )}
           </div>
 
-          {/* Campaign Context Selector */}
-          <div className="space-y-1.5">
-            <label className="block text-xs font-medium text-txt-secondary">
-              {t.studio.campaignContext}
-            </label>
-            <select
-              value={selectedCampaignId}
-              onChange={(e) => setSelectedCampaignId(e.target.value)}
-              disabled={campaigns.length === 0}
-              className="glass-input w-full h-11 px-3 text-xs text-white bg-navy-900 focus:outline-none"
-            >
-              {campaigns.length === 0 && (
-                <option value="">{t.studio.noCampaignsYet}</option>
-              )}
-              {campaigns.map((camp) => (
-                <option key={camp.id} value={camp.id}>
-                  {camp.name} — {objectiveLabel(camp.objective)}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {/* Optional Product Context: collapsed by default, the ad works without it */}
-          <div className="rounded-xl border border-white/10 bg-white/[0.03]">
-            <button
-              type="button"
-              onClick={() => setProductSectionOpen((open) => !open)}
-              aria-expanded={productSectionOpen}
-              className="w-full flex items-center gap-2 px-3.5 py-3 text-start"
-            >
-              <Package className="w-4 h-4 text-accent-cyan shrink-0" />
-              <span className="text-xs font-medium text-txt-secondary">
-                {t.studio.productContext}
-              </span>
-              <Badge variant="cyan" size="sm">
-                {t.studio.productOptionalBadge}
-              </Badge>
-              {activeProduct && !productSectionOpen && (
-                <span className="text-[11px] text-accent-mint truncate">
-                  {activeProduct.name}
-                </span>
-              )}
-              <ChevronDown
-                className={`w-4 h-4 text-txt-muted ms-auto shrink-0 transition-transform ${
-                  productSectionOpen ? "rotate-180" : ""
-                }`}
-              />
-            </button>
-            {productSectionOpen && (
-              <div className="px-3.5 pb-3.5 space-y-2">
-                <select
-                  value={selectedProductId}
-                  onChange={(e) => setSelectedProductId(e.target.value)}
-                  className="glass-input w-full h-11 px-3 text-xs text-white bg-navy-900 focus:outline-none"
-                >
-                  <option value="">{t.studio.noProductOption}</option>
-                  {products.map((prod) => (
-                    <option key={prod.id} value={prod.id}>
-                      {prod.name} (${prod.price.toFixed(2)})
-                    </option>
-                  ))}
-                </select>
-                <p className="text-[11px] leading-relaxed text-txt-muted">
-                  {t.studio.productOptionalHint}
-                </p>
-              </div>
-            )}
-          </div>
+          {/* Step 2: where the ad will be published */}
+          <StepTitle n={2}>{t.studio.step2Title}</StepTitle>
 
           {/* Platform Selector (Instagram & Facebook MVP) */}
           <div className="space-y-1.5">
@@ -468,7 +415,7 @@ export default function ContentStudioPage() {
                 onClick={() => setSelectedPlatform("INSTAGRAM")}
                 className={`p-3 rounded-xl border flex items-center justify-center gap-2 text-xs font-semibold transition-all ${
                   selectedPlatform === "INSTAGRAM"
-                    ? "bg-pink-500/20 border-pink-500 text-white shadow-glow-violet"
+                    ? "bg-pink-500/20 border-pink-500 text-white"
                     : "bg-white/5 border-white/10 text-txt-secondary hover:text-white"
                 }`}
               >
@@ -481,7 +428,7 @@ export default function ContentStudioPage() {
                 onClick={() => setSelectedPlatform("FACEBOOK")}
                 className={`p-3 rounded-xl border flex items-center justify-center gap-2 text-xs font-semibold transition-all ${
                   selectedPlatform === "FACEBOOK"
-                    ? "bg-blue-500/20 border-blue-500 text-white shadow-glow-cyan"
+                    ? "bg-blue-500/20 border-blue-500 text-white"
                     : "bg-white/5 border-white/10 text-txt-secondary hover:text-white"
                 }`}
               >
@@ -491,53 +438,139 @@ export default function ContentStudioPage() {
             </div>
           </div>
 
-          {/* Tone & Language Selectors */}
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="block text-xs font-medium text-txt-secondary mb-1.5">
-                {t.studio.toneSelect}
+          {/* Additional options: useful, but folded away so the first steps stay simple */}
+          <div className="rounded-xl border border-white/10 bg-white/[0.03]">
+            <button
+              type="button"
+              onClick={() => setAdvancedOpen((open) => !open)}
+              aria-expanded={advancedOpen}
+              className="w-full flex items-center gap-2 px-3.5 py-3 text-start"
+            >
+              <Sliders className="w-4 h-4 text-accent-cyan shrink-0" />
+              <span className="text-xs font-medium text-txt-secondary">
+                {t.studio.advancedOptions}
+              </span>
+              <ChevronDown
+                className={`w-4 h-4 text-txt-muted ms-auto shrink-0 transition-transform ${
+                  advancedOpen ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+            {advancedOpen && (
+              <div className="px-3.5 pb-3.5 space-y-4">
+            {/* Campaign Context Selector */}
+            <div className="space-y-1.5">
+              <label className="block text-xs font-medium text-txt-secondary">
+                {t.studio.campaignContext}
               </label>
               <select
-                value={selectedTone}
-                onChange={(e) =>
-                  setSelectedTone(e.target.value as CommunicationTone)
-                }
-                className="glass-input w-full h-10 px-3 text-xs text-white bg-navy-900 focus:outline-none"
+                value={selectedCampaignId}
+                onChange={(e) => setSelectedCampaignId(e.target.value)}
+                disabled={campaigns.length === 0}
+                className="field-input w-full h-11 px-3 text-xs text-white bg-navy-900 focus:outline-none"
               >
-                <option value="LUXURY">{t.onboarding.tones.LUXURY}</option>
-                <option value="PROFESSIONAL">
-                  {t.onboarding.tones.PROFESSIONAL}
-                </option>
-                <option value="FRIENDLY">{t.onboarding.tones.FRIENDLY}</option>
-                <option value="BOLD">{t.onboarding.tones.BOLD}</option>
-                <option value="EDUCATIONAL">
-                  {t.onboarding.tones.EDUCATIONAL}
-                </option>
+                {campaigns.length === 0 && (
+                  <option value="">{t.studio.noCampaignsYet}</option>
+                )}
+                {campaigns.map((camp) => (
+                  <option key={camp.id} value={camp.id}>
+                    {camp.name} — {objectiveLabel(camp.objective)}
+                  </option>
+                ))}
               </select>
             </div>
 
-            <div>
-              <label className="block text-xs font-medium text-txt-secondary mb-1.5">
-                {t.studio.languageSelect}
-              </label>
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-2">
+                <label className="block text-xs font-medium text-txt-secondary">
+                  {t.studio.productContext}
+                </label>
+                <Badge variant="cyan" size="sm">
+                  {t.studio.productOptionalBadge}
+                </Badge>
+              </div>
               <select
-                value={selectedLanguage}
-                onChange={(e) =>
-                  setSelectedLanguage(e.target.value as ContentLanguage)
-                }
-                className="glass-input w-full h-10 px-3 text-xs text-white bg-navy-900 focus:outline-none"
+                value={selectedProductId}
+                onChange={(e) => setSelectedProductId(e.target.value)}
+                className="field-input w-full h-11 px-3 text-xs text-white bg-navy-900 focus:outline-none"
               >
-                <option value="en">English (en)</option>
-                <option value="tr">Türkçe (tr)</option>
-                <option value="ar">العربية (ar)</option>
+                <option value="">{t.studio.noProductOption}</option>
+                {products.map((prod) => (
+                  <option key={prod.id} value={prod.id}>
+                    {prod.name} (${prod.price.toFixed(2)})
+                  </option>
+                ))}
               </select>
+              <p className="text-[11px] leading-relaxed text-txt-muted">
+                {t.studio.productOptionalHint}
+              </p>
             </div>
+
+            {/* Tone & Language Selectors */}
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block text-xs font-medium text-txt-secondary mb-1.5">
+                  {t.studio.toneSelect}
+                </label>
+                <select
+                  value={selectedTone}
+                  onChange={(e) =>
+                    setSelectedTone(e.target.value as CommunicationTone)
+                  }
+                  className="field-input w-full h-10 px-3 text-xs text-white bg-navy-900 focus:outline-none"
+                >
+                  {(
+                    [
+                      ["PROFESSIONAL", t.onboarding.tones.PROFESSIONAL],
+                      ["FRIENDLY", t.onboarding.tones.FRIENDLY],
+                      ["LUXURY", t.onboarding.tones.LUXURY],
+                      ["BOLD", t.onboarding.tones.BOLD],
+                      ["EDUCATIONAL", t.onboarding.tones.EDUCATIONAL],
+                    ] as [CommunicationTone, string][]
+                  ).map(([value, label]) => (
+                    <option key={value} value={value}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-medium text-txt-secondary mb-1.5">
+                  {t.studio.languageSelect}
+                </label>
+                <select
+                  value={selectedLanguage}
+                  onChange={(e) =>
+                    setSelectedLanguage(e.target.value as ContentLanguage)
+                  }
+                  className="field-input w-full h-10 px-3 text-xs text-white bg-navy-900 focus:outline-none"
+                >
+                  {(
+                    [
+                      ["en", "English"],
+                      ["tr", "Türkçe"],
+                      ["ar", "العربية"],
+                    ] as [ContentLanguage, string][]
+                  ).map(([code, label]) => (
+                    <option key={code} value={code}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+              </div>
+            )}
           </div>
+
+          {/* Step 3: one big generate button */}
+          <StepTitle n={3}>{t.studio.step3Title}</StepTitle>
 
           {/* Generate Button */}
           <Button
             variant="primary"
-            className="w-full h-12 text-sm shadow-glow-violet"
+            className="w-full h-12 text-sm"
             isLoading={
               generationState === "QUEUED" || generationState === "PROCESSING"
             }
@@ -555,11 +588,11 @@ export default function ContentStudioPage() {
           {/* Asynchronous State Feedback: Idle */}
           {generationState === "IDLE" && (
             <Card
-              onMouseMove={handleSpotlightMove}
-              className="glass-spotlight text-center p-10 sm:p-14 space-y-5"
+             
+              className="text-center p-10 sm:p-14 space-y-5"
             >
-              <div className="w-16 h-16 rounded-2xl bg-accent-violet/15 text-accent-violet border border-accent-violet/30 flex items-center justify-center mx-auto shadow-glow-violet">
-                <Sparkles className="w-8 h-8 text-accent-cyan" />
+              <div className="w-16 h-16 rounded-2xl bg-accent-violet/15 text-accent-violet border border-accent-violet/30 flex items-center justify-center mx-auto">
+                <PenLine className="w-8 h-8" />
               </div>
               <div className="space-y-2">
                 <h3 className="text-base sm:text-lg font-bold text-white">
@@ -623,7 +656,7 @@ export default function ContentStudioPage() {
             <Card className="p-8 space-y-6 border-accent-violet/30">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-accent-violet via-accent-indigo to-accent-cyan p-[1px] shadow-glow-violet animate-spin flex items-center justify-center">
+                  <div className="w-11 h-11 rounded-2xl bg-accent-violet p-[1px] animate-spin flex items-center justify-center">
                     <div className="w-full h-full rounded-2xl bg-navy-950 flex items-center justify-center">
                       <Sparkles className="w-5 h-5 text-accent-cyan" />
                     </div>
@@ -740,7 +773,7 @@ export default function ContentStudioPage() {
                       onClick={() => setActiveVariantIndex(idx)}
                       className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                         activeVariantIndex === idx
-                          ? "bg-accent-violet text-white shadow-glow-violet"
+                          ? "bg-accent-violet text-white"
                           : "bg-white/5 text-txt-secondary hover:text-white"
                       }`}
                     >
@@ -752,8 +785,8 @@ export default function ContentStudioPage() {
 
               {/* Live Platform & Smartphone Device Preview Container */}
               <Card
-                onMouseMove={handleSpotlightMove}
-                className="glass-spotlight p-5 space-y-5"
+               
+                className="p-5 space-y-5"
               >
                 {/* Top Toolbar: Platform Info + Format Mode Switcher (Feed / Story 9:16 / Carousel) */}
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
@@ -818,7 +851,7 @@ export default function ContentStudioPage() {
                   {/* Account Header inside Phone */}
                   <div className="flex items-center justify-between px-2 pt-1">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-accent-violet to-accent-cyan flex items-center justify-center text-xs font-bold text-white shadow-glow-violet">
+                      <div className="w-8 h-8 rounded-full bg-accent-violet flex items-center justify-center text-xs font-bold text-white">
                         L
                       </div>
                       <div>

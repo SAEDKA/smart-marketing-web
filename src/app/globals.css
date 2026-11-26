@@ -1,6 +1,32 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+/* Tailwind v4 theme tokens, ported from the old tailwind.config.ts.
+   Every color is bound to the per-theme RGB variables defined in
+   @layer base below, so the four palettes (emerald / ocean / violet /
+   light) keep driving the whole design exactly as before. Opacity
+   modifiers (bg-accent-violet/10, ...) are applied by v4 via
+   color-mix on top of these values. */
+@theme {
+  --color-navy-950: rgb(var(--bg-deep-rgb) / 1);
+  --color-navy-900: rgb(var(--bg-dark-rgb) / 1);
+  --color-navy-800: rgb(var(--bg-surface-rgb) / 1);
+  --color-accent-violet: rgb(var(--accent-violet-rgb) / 1);
+  --color-accent-indigo: rgb(var(--accent-indigo-rgb) / 1);
+  --color-accent-cyan: rgb(var(--accent-cyan-rgb) / 1);
+  --color-accent-mint: rgb(var(--accent-mint-rgb) / 1);
+  --color-semantic-success: rgb(var(--semantic-success-rgb) / 1);
+  --color-semantic-warning: rgb(var(--semantic-warning-rgb) / 1);
+  --color-semantic-error: rgb(var(--semantic-error-rgb) / 1);
+  --color-txt-primary: rgb(var(--txt-primary-rgb) / 1);
+  --color-txt-secondary: rgb(var(--txt-secondary-rgb) / 1);
+  --color-txt-muted: rgb(var(--txt-muted-rgb) / 1);
+  --radius-card: 20px;
+  --radius-btn: 13px;
+  --radius-input: 13px;
+  --radius-dialog: 24px;
+  --radius-surface: 26px;
+  --shadow-glow-violet: 0 0 28px rgb(var(--accent-violet-rgb) / 0.35);
+}
 
 @layer base {
   :root,
@@ -68,10 +94,6 @@
 
   body {
     background-color: var(--bg-deep);
-    background-image:
-      radial-gradient(at 12% 8%, color-mix(in srgb, var(--accent-violet) 16%, transparent) 0px, transparent 48%),
-      radial-gradient(at 88% 14%, color-mix(in srgb, var(--accent-cyan) 14%, transparent) 0px, transparent 44%),
-      radial-gradient(at 52% 88%, color-mix(in srgb, var(--accent-indigo) 14%, transparent) 0px, transparent 52%);
     background-attachment: fixed;
     color: var(--txt-primary);
     caret-color: var(--accent-violet);
@@ -102,212 +124,129 @@
     font-feature-settings: "tnum", "ss01";
   }
 
-  .glass-card {
+  /* Surface and control styles: solid raised surfaces, hairline
+     borders and one solid accent. No blur, no gradient fills, no
+     colored glows. */
+  .surface-card {
     position: relative;
-    background: linear-gradient(
-      155deg,
-      color-mix(in srgb, #ffffff 7%, var(--bg-surface)) 0%,
-      color-mix(in srgb, var(--bg-dark) 84%, transparent) 100%
-    );
-    backdrop-filter: blur(24px) saturate(165%);
-    -webkit-backdrop-filter: blur(24px) saturate(165%);
-    border: 1px solid color-mix(in srgb, #ffffff 13%, transparent);
-    box-shadow:
-      0 20px 44px -14px #050812,
-      inset 0 1px 0 0 color-mix(in srgb, #ffffff 18%, transparent);
+    background: var(--bg-surface);
+    border: 1px solid rgb(255 255 255 / 0.1);
+    box-shadow: 0 18px 40px -22px rgb(3 6 10 / 0.6);
     border-radius: 20px;
-    transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: border-color 0.24s ease;
   }
 
-  .glass-card:hover {
-    border-color: color-mix(in srgb, #ffffff 22%, transparent);
+  .surface-card:hover {
+    border-color: rgb(255 255 255 / 0.22);
   }
 
-  .glass-card-interactive {
+  .surface-card-interactive {
     position: relative;
-    background: linear-gradient(
-      155deg,
-      color-mix(in srgb, #ffffff 8%, var(--bg-surface)) 0%,
-      color-mix(in srgb, var(--bg-dark) 86%, transparent) 100%
-    );
-    backdrop-filter: blur(24px) saturate(170%);
-    -webkit-backdrop-filter: blur(24px) saturate(170%);
-    border: 1px solid color-mix(in srgb, #ffffff 14%, transparent);
-    box-shadow:
-      0 20px 44px -14px #050812,
-      inset 0 1px 0 0 color-mix(in srgb, #ffffff 18%, transparent);
+    background: var(--bg-surface);
+    border: 1px solid rgb(255 255 255 / 0.1);
+    box-shadow: 0 18px 40px -22px rgb(3 6 10 / 0.6);
     border-radius: 20px;
-    transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: border-color 0.24s ease;
   }
 
-  .glass-card-interactive:hover {
-    transform: translateY(-2px);
-    border-color: color-mix(in srgb, var(--accent-violet) 52%, transparent);
-    box-shadow:
-      0 24px 52px -12px color-mix(in srgb, var(--accent-indigo) 28%, transparent),
-      inset 0 1px 0 0 color-mix(in srgb, #ffffff 26%, transparent);
+  .surface-card-interactive:hover {
+    border-color: rgb(255 255 255 / 0.22);
   }
 
-  .glass-spotlight {
-    position: relative;
-    overflow: hidden;
+  .surface-panel {
+    background: var(--bg-surface);
+    border: 1px solid rgb(255 255 255 / 0.1);
+    box-shadow: 0 18px 40px -22px rgb(3 6 10 / 0.6);
   }
 
-  .glass-spotlight::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(
-      480px circle at var(--mouse-x, 50%) var(--mouse-y, 0%),
-      color-mix(in srgb, var(--accent-violet) 16%, transparent),
-      transparent 60%
-    );
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  .glass-spotlight:hover::before {
-    opacity: 1;
-  }
-
-  .glass-panel {
-    background: linear-gradient(
-      145deg,
-      color-mix(in srgb, #ffffff 9%, var(--bg-surface)) 0%,
-      color-mix(in srgb, var(--bg-dark) 88%, transparent) 100%
-    );
-    backdrop-filter: blur(28px) saturate(175%);
-    -webkit-backdrop-filter: blur(28px) saturate(175%);
-    border: 1px solid color-mix(in srgb, #ffffff 15%, transparent);
-    box-shadow:
-      0 28px 68px -16px #050812,
-      inset 0 1px 0 0 color-mix(in srgb, #ffffff 22%, transparent);
-  }
-
-  .glass-input {
-    background-color: color-mix(in srgb, var(--bg-deep) 80%, transparent);
-    border: 1px solid color-mix(in srgb, #ffffff 15%, transparent);
+  .field-input {
+    background-color: var(--bg-deep);
+    border: 1px solid rgb(255 255 255 / 0.15);
     border-radius: 13px;
     color: #ffffff;
-    box-shadow: inset 0 1px 2px 0 #050812;
-    transition: all 0.2s ease;
+    box-shadow: inset 0 1px 2px 0 rgb(3 6 10 / 0.4);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
 
-  .glass-input:focus {
-    background-color: color-mix(in srgb, var(--bg-dark) 94%, transparent);
+  .field-input:focus {
     border-color: var(--accent-violet);
     box-shadow:
       0 0 0 3px color-mix(in srgb, var(--accent-violet) 26%, transparent),
-      inset 0 1px 0 0 color-mix(in srgb, #ffffff 16%, transparent);
+      inset 0 1px 2px 0 rgb(3 6 10 / 0.4);
   }
 
-  .glass-button-primary {
-    background: linear-gradient(135deg, var(--accent-violet) 0%, var(--accent-indigo) 100%);
+  .btn-primary {
+    background: var(--accent-violet);
     color: #ffffff;
-    border: 1px solid color-mix(in srgb, #ffffff 28%, transparent);
+    border: 1px solid transparent;
     border-radius: 13px;
     font-weight: 600;
-    box-shadow:
-      0 10px 26px -6px color-mix(in srgb, var(--accent-violet) 48%, transparent),
-      inset 0 1px 0 0 color-mix(in srgb, #ffffff 38%, transparent);
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background-color 0.2s ease;
   }
 
-  .glass-button-primary:hover:not(:disabled) {
-    transform: translateY(-2px);
-    box-shadow:
-      0 14px 32px -4px color-mix(in srgb, var(--accent-violet) 64%, transparent),
-      inset 0 1px 0 0 color-mix(in srgb, #ffffff 52%, transparent);
-    filter: brightness(1.07);
+  .btn-primary:hover:not(:disabled) {
+    background: var(--accent-indigo);
   }
 
-  .glass-button-primary:active:not(:disabled) {
-    transform: translateY(0);
-  }
-
-  .glass-button-secondary {
-    background: linear-gradient(
-      180deg,
-      color-mix(in srgb, #ffffff 10%, transparent) 0%,
-      color-mix(in srgb, #ffffff 5%, transparent) 100%
-    );
+  .btn-secondary {
+    background: rgb(255 255 255 / 0.04);
     color: #ffffff;
-    border: 1px solid color-mix(in srgb, #ffffff 15%, transparent);
+    border: 1px solid rgb(255 255 255 / 0.15);
     border-radius: 13px;
     font-weight: 500;
-    backdrop-filter: blur(16px);
-    box-shadow: inset 0 1px 0 0 color-mix(in srgb, #ffffff 14%, transparent);
-    transition: all 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
   }
 
-  .glass-button-secondary:hover:not(:disabled) {
-    background: linear-gradient(
-      180deg,
-      color-mix(in srgb, #ffffff 15%, transparent) 0%,
-      color-mix(in srgb, #ffffff 8%, transparent) 100%
-    );
-    border-color: color-mix(in srgb, #ffffff 26%, transparent);
-    transform: translateY(-2px);
+  .btn-secondary:hover:not(:disabled) {
+    background: rgb(255 255 255 / 0.08);
+    border-color: rgb(255 255 255 / 0.26);
   }
 
-  .glass-badge {
-    background-color: color-mix(in srgb, #ffffff 7%, transparent);
-    backdrop-filter: blur(12px);
-    border: 1px solid color-mix(in srgb, #ffffff 14%, transparent);
+  .surface-badge {
+    background-color: rgb(255 255 255 / 0.07);
+    border: 1px solid rgb(255 255 255 / 0.14);
     border-radius: 9999px;
   }
 
-  /* Light theme: same Liquid Glass on pure white — white glass,
-     neutral hairlines and soft neutral shadows. The brand emerald
-     lives only in accents and the primary gradient. */
-  [data-theme="light"] .glass-card,
-  [data-theme="light"] .glass-card-interactive {
-    background: linear-gradient(155deg, #ffffff 0%, #fbfcfc 100%);
+  /* Light theme: the same solid surfaces on white. */
+  [data-theme="light"] .surface-card,
+  [data-theme="light"] .surface-card-interactive,
+  [data-theme="light"] .surface-panel {
+    background: #ffffff;
+    border-color: rgb(19 34 44 / 0.1);
+    box-shadow: 0 18px 40px -24px rgb(19 34 44 / 0.22);
   }
 
-  [data-theme="light"] .glass-panel {
-    background: linear-gradient(145deg, #ffffff 0%, #f8f9f9 100%);
+  [data-theme="light"] .surface-card:hover,
+  [data-theme="light"] .surface-card-interactive:hover {
+    border-color: rgb(19 34 44 / 0.2);
   }
 
-  [data-theme="light"] .glass-card,
-  [data-theme="light"] .glass-card-interactive,
-  [data-theme="light"] .glass-panel {
-    border-color: rgb(19 34 44 / 0.09);
-    box-shadow:
-      0 16px 36px -18px rgb(19 34 44 / 0.14),
-      inset 0 1px 0 0 rgb(255 255 255 / 0.65);
-  }
-
-  [data-theme="light"] .glass-card:hover {
-    border-color: rgb(19 34 44 / 0.18);
-  }
-
-  [data-theme="light"] .glass-card-interactive:hover {
-    border-color: color-mix(in srgb, var(--accent-violet) 45%, transparent);
-    box-shadow:
-      0 20px 44px -16px rgb(19 34 44 / 0.18),
-      inset 0 1px 0 0 rgb(255 255 255 / 0.7);
-  }
-
-  [data-theme="light"] .glass-input {
+  [data-theme="light"] .field-input {
     color: var(--txt-primary);
     border-color: rgb(19 34 44 / 0.14);
     box-shadow: inset 0 1px 2px 0 rgb(19 34 44 / 0.05);
   }
 
-  [data-theme="light"] .glass-input::placeholder {
+  [data-theme="light"] .field-input::placeholder {
     color: var(--txt-muted);
   }
 
-  [data-theme="light"] .glass-button-secondary {
-    color: var(--txt-primary);
-    border-color: rgb(19 34 44 / 0.14);
-    box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.55);
+  [data-theme="light"] .btn-primary {
+    background: var(--accent-violet);
   }
 
-  [data-theme="light"] .glass-badge {
+  [data-theme="light"] .btn-primary:hover:not(:disabled) {
+    background: var(--accent-indigo);
+  }
+
+  [data-theme="light"] .btn-secondary {
+    background: rgb(19 34 44 / 0.03);
+    color: var(--txt-primary);
+    border-color: rgb(19 34 44 / 0.14);
+  }
+
+  [data-theme="light"] .surface-badge {
     background-color: rgb(19 34 44 / 0.05);
     border-color: rgb(19 34 44 / 0.1);
   }
@@ -394,16 +333,15 @@
    Under the light theme those utilities are re-tinted to slate-based
    equivalents so every screen flips without editing each component.
    Unlayered on purpose: it must win over Tailwind's utility layer. */
-/* The light theme is pure white: no ambient color wash on the page.
-   Color appears only in accents, charts and the primary gradient. */
+/* The white theme keeps the brand's ambient color wash — stronger
+   pastel glows than the dark themes need, plus one warm accent —
+   and a livelier emerald-to-cyan primary gradient. Backgrounds and
+   gradients only: text colors are untouched, so copy stays readable. */
 [data-theme="light"] body {
   background-image: none;
 }
 [data-theme="light"] .ambient-glow {
   display: none;
-}
-[data-theme="light"] .glass-button-primary {
-  background: linear-gradient(135deg, #0a8f66 0%, #07829b 100%);
 }
 [data-theme="light"] .text-white {
   color: var(--txt-primary);
@@ -477,8 +415,8 @@
 [data-theme="light"] .bg-gradient-to-tr.text-white,
 [data-theme="light"] .bg-gradient-to-br.text-white,
 [data-theme="light"] .bg-gradient-to-b.text-white,
-[data-theme="light"] .glass-button-primary.text-white,
-[data-theme="light"] .glass-button-primary .text-white {
+[data-theme="light"] .btn-primary.text-white,
+[data-theme="light"] .btn-primary .text-white {
   color: #ffffff;
 }
 

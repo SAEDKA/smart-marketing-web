@@ -169,8 +169,7 @@ export default function CalendarPage() {
       setIsScheduleModalOpen(false);
       await fetchCalendarData();
     } catch (err) {
-      const message = err instanceof Error ? err.message : "";
-      setScheduleError(message || t.common.errorOccurred);
+      setScheduleError((err as { message?: string })?.message || t.common.errorOccurred);
     } finally {
       setActionLoading(null);
     }
@@ -198,8 +197,7 @@ export default function CalendarPage() {
       setSelectedPost(res.data);
       await fetchCalendarData();
     } catch (err) {
-      const message = err instanceof Error ? err.message : "";
-      setStatusMessage(message || "Publishing retry failed.");
+      setStatusMessage((err as { message?: string })?.message || "Publishing retry failed.");
     } finally {
       setActionLoading(null);
     }
@@ -213,8 +211,7 @@ export default function CalendarPage() {
       setSelectedPost(res.data);
       await fetchCalendarData();
     } catch (err) {
-      const message = err instanceof Error ? err.message : "";
-      setStatusMessage(message || "Immediate publishing failed.");
+      setStatusMessage((err as { message?: string })?.message || "Immediate publishing failed.");
     } finally {
       setActionLoading(null);
     }

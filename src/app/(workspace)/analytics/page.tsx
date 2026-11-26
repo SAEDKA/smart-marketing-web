@@ -114,7 +114,7 @@ export default function AnalyticsPage() {
       </div>
 
       {/* Reach vs Impressions Distinction Banner */}
-      <div className="p-5 rounded-2xl bg-gradient-to-r from-blue-950/40 via-cyan-950/20 to-slate-900/40 border border-cyan-500/20 backdrop-blur-xl">
+      <div className="p-5 rounded-2xl surface-card">
         <div className="flex items-start gap-4">
           <div className="w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-500/30 flex items-center justify-center shrink-0">
             <HelpCircle className="w-5 h-5 text-cyan-400" />
