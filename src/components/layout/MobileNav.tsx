@@ -21,6 +21,7 @@ import {
   Sparkles,
   ShoppingBag,
   Megaphone,
+  Rocket,
   PenTool,
   Calendar,
   Share2,
@@ -82,6 +83,7 @@ export const MobileNav = React.memo(function MobileNav({ isOpen, onClose }: Mobi
       links: [
         { href: "/products", label: t.nav.products, icon: ShoppingBag },
         { href: "/campaigns", label: t.nav.campaigns, icon: Megaphone },
+        { href: "/promote", label: t.nav.promote, icon: Rocket },
         { href: "/content-studio", label: t.nav.contentStudio, icon: Sparkles },
         { href: "/posts", label: t.nav.posts, icon: PenTool },
         { href: "/calendar", label: t.nav.calendar, icon: Calendar },
@@ -89,105 +91,17 @@ export const MobileNav = React.memo(function MobileNav({ isOpen, onClose }: Mobi
       ],
     },
     {
-      group: t.nav.intelligenceGroup,
-      links: [
-        { href: "/analytics", label: t.nav.analytics, icon: BarChart3 },
-        { href: "/reports", label: t.nav.reports, icon: FileText },
-      ],
-    },
-    {
       group: t.nav.systemGroup,
       links: [
-        { href: "/notifications", label: t.nav.notifications, icon: Bell },
         { href: "/settings", label: t.nav.accountSettings, icon: Settings },
       ],
     },
   ];
 
-  const adminDrawerLinks = [
-    {
-      group:
-        locale === "ar"
-          ? "إدارة المنصة والتحليلات"
-          : locale === "tr"
-          ? "Platform Yönetimi"
-          : "Platform Administration",
-      links: [
-        {
-          href: "/admin?tab=overview",
-          label:
-            locale === "ar"
-              ? "نظرة عامة على المنصة"
-              : locale === "tr"
-              ? "Platform Genel Bakışı"
-              : "Platform Overview",
-          icon: ShieldCheck,
-        },
-        {
-          href: "/admin?tab=traffic",
-          label:
-            locale === "ar"
-              ? "إحصائيات الزوار والاستخدام"
-              : locale === "tr"
-              ? "Ziyaretçi ve Kullanım Analitiği"
-              : "Visitors & Usage Analytics",
-          icon: Activity,
-        },
-        {
-          href: "/admin?tab=tenants",
-          label:
-            locale === "ar"
-              ? "إدارة الشركات والعملاء"
-              : locale === "tr"
-              ? "Şirketler ve Müşteriler"
-              : "Companies & Customers",
-          icon: Users,
-        },
-        {
-          href: "/admin?tab=complaints",
-          label:
-            locale === "ar"
-              ? "شكاوى العملاء والدعم الفني"
-              : locale === "tr"
-              ? "Müşteri Şikayetleri ve Destek"
-              : "Complaints & Support",
-          icon: MessageSquareWarning,
-        },
-        {
-          href: "/admin?tab=operations",
-          label:
-            locale === "ar"
-              ? "الأوامر الإدارية والسجلات"
-              : locale === "tr"
-              ? "Yönetim Komutları ve Kayıtlar"
-              : "Admin Commands & Logs",
-          icon: Terminal,
-        },
-      ],
-    },
-    {
-      group:
-        locale === "ar"
-          ? "حساب المدير"
-          : locale === "tr"
-          ? "Yönetici Hesabı"
-          : "Admin Account",
-      links: [
-        { href: "/notifications", label: t.nav.notifications, icon: Bell },
-        { href: "/settings", label: t.nav.accountSettings, icon: Settings },
-      ],
-    },
-  ];
 
-  const activeDrawerGroups = isAdmin ? adminDrawerLinks : customerDrawerLinks;
+  const activeDrawerGroups = customerDrawerLinks;
 
-  const isLinkActive = (href: string) => {
-    if (href.startsWith("/admin?tab=")) {
-      const targetTab = href.split("tab=")[1];
-      return pathname === "/admin" && currentAdminTab === targetTab;
-    }
-    return pathname === href;
-  };
+  const isLinkActive = (href: string) => pathname === href;
 
   return (
     <>
@@ -208,7 +122,7 @@ export const MobileNav = React.memo(function MobileNav({ isOpen, onClose }: Mobi
           {/* Drawer Content */}
           <div
             className={cn(
-              "relative z-10 w-4/5 max-w-sm h-full glass-panel border-e border-white/15 flex flex-col shadow-2xl animate-in duration-200",
+              "relative z-10 w-4/5 max-w-sm h-full surface-panel border-e border-white/15 flex flex-col shadow-2xl animate-in duration-200",
               locale === "ar" ? "slide-in-from-right" : "slide-in-from-left"
             )}
           >
@@ -292,7 +206,7 @@ export const MobileNav = React.memo(function MobileNav({ isOpen, onClose }: Mobi
                 <Link
                   href="/login"
                   onClick={onClose}
-                  className="glass-button-primary w-full h-10 rounded-xl flex items-center justify-center gap-2 text-xs font-semibold text-white"
+                  className="btn-primary w-full h-10 rounded-xl flex items-center justify-center gap-2 text-xs font-semibold text-white"
                 >
                   <LogIn className="w-4 h-4" />
                   <span>{t.access.signInCta}</span>

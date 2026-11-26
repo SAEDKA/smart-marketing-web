@@ -3,8 +3,10 @@
  * `[data-theme="..."]` variable blocks; this module only tracks which
  * theme is active and applies it to the document root.
  *
- * - "dark"  — the brand dark mode (also the `:root` values)
- * - "light" — pure-white light mode, same Liquid Glass on white
+ * - "emerald" — the original default (also the `:root` values)
+ * - "ocean"   — cyan-leaning dark
+ * - "violet"  — purple dark
+ * - "light"   — white theme, same solid design retinted for light surfaces
  */
 export const THEMES = ["dark", "light"] as const;
 

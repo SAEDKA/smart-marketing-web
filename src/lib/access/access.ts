@@ -17,12 +17,11 @@ export const COMPANY_GATED_HREFS = [
   "/settings/brand",
   "/products",
   "/campaigns",
+  "/promote",
   "/content-studio",
   "/posts",
   "/calendar",
   "/integrations",
-  "/analytics",
-  "/reports",
 ] as const;
 
 export function tierForUser(user: AuthUser | null): AccessTier {

@@ -4,11 +4,12 @@ import { render, screen } from "@testing-library/react";
 import { I18nProvider, useI18n } from "@/lib/i18n/context";
 
 /**
- * Regression tests for the "language changes on F5" report: the
- * provider used to paint the bundled English first and flip to the
- * saved language when its chunk arrived. Now a boot gate holds the
- * UI until the saved locale's dictionary is loaded, so the first
- * painted frame is already in the user's language and direction.
+ * Regression tests for the "language changes on F5" report, carried
+ * onto the foundation's next-intl provider: the saved locale is read
+ * from the foundation storage key (smart-marketing-locale) and the
+ * provider applies language + direction to <html>, so a refresh
+ * opens in the user's language. The product's useI18n bridge
+ * (lib/i18n/context) reads the same provider.
  */
 function Probe() {
   const { locale, dir } = useI18n();
@@ -36,7 +37,7 @@ describe("I18nProvider boot", () => {
   });
 
   it("boots straight into a saved Arabic preference, in RTL", async () => {
-    window.localStorage.setItem("smp_locale_preference", "ar");
+    window.localStorage.setItem("smart-marketing-locale", "ar");
     render(
       <I18nProvider>
         <Probe />
@@ -48,7 +49,7 @@ describe("I18nProvider boot", () => {
   });
 
   it("boots straight into a saved Turkish preference", async () => {
-    window.localStorage.setItem("smp_locale_preference", "tr");
+    window.localStorage.setItem("smart-marketing-locale", "tr");
     render(
       <I18nProvider>
         <Probe />

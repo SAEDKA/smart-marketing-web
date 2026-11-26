@@ -58,14 +58,15 @@ export const TopHeader = React.memo(function TopHeader({ onOpenMobileNav }: TopH
     if (pathname.includes("/settings/brand")) return t.nav.brandSettings;
     if (pathname.includes("/products")) return t.nav.products;
     if (pathname.includes("/campaigns")) return t.nav.campaigns;
-    if (pathname.includes("/content-studio")) return t.nav.contentStudio;
-    if (pathname.includes("/posts")) return t.nav.posts;
-    if (pathname.includes("/calendar")) return t.nav.calendar;
-    if (pathname.includes("/integrations")) return t.nav.integrations;
+    if (pathname.includes("/promote")) return t.nav.promote;
     if (pathname.includes("/analytics")) return t.nav.analytics;
     if (pathname.includes("/reports")) return t.nav.reports;
     if (pathname.includes("/notifications")) return t.nav.notifications;
     if (pathname.includes("/admin")) return t.nav.admin;
+    if (pathname.includes("/content-studio")) return t.nav.contentStudio;
+    if (pathname.includes("/posts")) return t.nav.posts;
+    if (pathname.includes("/calendar")) return t.nav.calendar;
+    if (pathname.includes("/integrations")) return t.nav.integrations;
     if (pathname.includes("/settings")) return t.nav.accountSettings;
     return t.meta.appName;
   };
@@ -77,20 +78,9 @@ export const TopHeader = React.memo(function TopHeader({ onOpenMobileNav }: TopH
       ? "YZ Pazarlama Asistanı Aktif"
       : "AI Marketing Assistant Ready";
 
-  const adminModeLabel =
-    locale === "ar"
-      ? "وضع إدارة النظام المركزي"
-      : locale === "tr"
-      ? "Merkezi Sistem Yönetimi"
-      : "System Administration Mode";
-
   const handleQuickSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (!quickQuery.trim()) return;
-    if (isAdmin) {
-      router.push("/admin?tab=tenants");
-      return;
-    }
     const q = quickQuery.toLowerCase();
     if (q.includes("product") || q.includes("coffee") || q.includes("منتج")) {
       router.push("/products");
@@ -98,15 +88,13 @@ export const TopHeader = React.memo(function TopHeader({ onOpenMobileNav }: TopH
       router.push("/campaigns");
     } else if (q.includes("cal") || q.includes("sched") || q.includes("تقويم")) {
       router.push("/calendar");
-    } else if (q.includes("swot") || q.includes("report")) {
-      router.push("/reports");
     } else {
       router.push("/content-studio");
     }
   };
 
   return (
-    <header className="h-20 shrink-0 sticky top-0 z-20 glass-panel border-b border-white/10 px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+    <header className="h-20 shrink-0 sticky top-0 z-20 surface-panel border-b border-white/10 px-4 sm:px-6 lg:px-8 flex items-center justify-between">
       {/* Left: Mobile hamburger + Current Workspace Section */}
       <div className="flex items-center gap-3">
         <button
@@ -122,18 +110,13 @@ export const TopHeader = React.memo(function TopHeader({ onOpenMobileNav }: TopH
           <span className="text-base sm:text-lg font-bold text-white tracking-tight">
             {getPageTitle()}
           </span>
-          {isAdmin ? (
-            <span className="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium bg-accent-violet/15 text-accent-cyan border border-accent-violet/30">
-              <span className="w-1.5 h-1.5 rounded-full bg-accent-mint animate-pulse" />
-              <span>{adminModeLabel}</span>
-            </span>
-          ) : isHrefLocked(accessTier, "/content-studio") ? (
+          {isHrefLocked(accessTier, "/content-studio") ? (
             <button
               type="button"
               onClick={() => showAccessNotice(noticeKindForTier(accessTier))}
               className="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium bg-accent-cyan/10 text-accent-cyan border border-accent-cyan/25 opacity-50"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-accent-mint animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-accent-mint" />
               <span>{aiReadyLabel}</span>
             </button>
           ) : (
@@ -141,7 +124,7 @@ export const TopHeader = React.memo(function TopHeader({ onOpenMobileNav }: TopH
               href="/content-studio"
               className="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium bg-accent-cyan/10 hover:bg-accent-cyan/20 text-accent-cyan border border-accent-cyan/25 transition-colors"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-accent-mint animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-accent-mint" />
               <span>{aiReadyLabel}</span>
             </Link>
           )}
@@ -161,18 +144,17 @@ export const TopHeader = React.memo(function TopHeader({ onOpenMobileNav }: TopH
             value={quickQuery}
             onChange={(e) => setQuickQuery(e.target.value)}
             placeholder={t.common.searchPlaceholder}
-            className="glass-input h-9 w-full ps-9 pe-3 text-xs text-white placeholder:text-txt-muted focus:outline-none"
+            className="field-input h-9 w-full ps-9 pe-3 text-xs text-white placeholder:text-txt-muted focus:outline-none"
           />
         </form>
 
         {/* Quick Calendar Shortcut (Only for Company Owners) */}
-        {!isAdmin &&
-          (isHrefLocked(accessTier, "/calendar") ? (
+        {(isHrefLocked(accessTier, "/calendar") ? (
             <button
               type="button"
               onClick={() => showAccessNotice(noticeKindForTier(accessTier))}
               title={t.nav.calendar}
-              className="hidden sm:flex items-center justify-center w-9 h-9 rounded-full glass-button-secondary text-txt-secondary opacity-45"
+              className="hidden sm:flex items-center justify-center w-9 h-9 rounded-full btn-secondary text-txt-secondary opacity-45"
             >
               <Calendar className="w-4 h-4" />
             </button>
@@ -180,7 +162,7 @@ export const TopHeader = React.memo(function TopHeader({ onOpenMobileNav }: TopH
             <Link
               href="/calendar"
               title={t.nav.calendar}
-              className="hidden sm:flex items-center justify-center w-9 h-9 rounded-full glass-button-secondary text-txt-secondary hover:text-white transition-colors"
+              className="hidden sm:flex items-center justify-center w-9 h-9 rounded-full btn-secondary text-txt-secondary hover:text-white transition-colors"
             >
               <Calendar className="w-4 h-4" />
             </Link>
@@ -190,15 +172,14 @@ export const TopHeader = React.memo(function TopHeader({ onOpenMobileNav }: TopH
         <LanguageSwitcher />
 
         {/* Dark / Light mode switch */}
-        <ThemeToggle />
-
+        
         {/* Notification Bell */}
         {isHrefLocked(accessTier, "/notifications") ? (
           <button
             type="button"
             onClick={() => showAccessNotice(noticeKindForTier(accessTier))}
             aria-label="View notifications"
-            className="relative flex items-center justify-center w-9 h-9 rounded-full glass-button-secondary text-txt-secondary opacity-45"
+            className="relative flex items-center justify-center w-9 h-9 rounded-full btn-secondary text-txt-secondary opacity-45"
           >
             <Bell className="w-4 h-4" />
           </button>
@@ -206,25 +187,27 @@ export const TopHeader = React.memo(function TopHeader({ onOpenMobileNav }: TopH
           <Link
             href="/notifications"
             aria-label="View notifications"
-            className="relative flex items-center justify-center w-9 h-9 rounded-full glass-button-secondary text-txt-secondary hover:text-white transition-colors"
+            className="relative flex items-center justify-center w-9 h-9 rounded-full btn-secondary text-txt-secondary hover:text-white transition-colors"
           >
             <Bell className="w-4 h-4" />
             <span className="absolute top-1.5 end-1.5 w-2 h-2 rounded-full bg-accent-violet" />
           </Link>
         )}
+        <ThemeToggle />
+
 
         {/* User Profile Dropdown — guests get the auth entry instead */}
         {!user ? (
           <div className="flex items-center gap-2">
             <Link
               href="/login"
-              className="hidden sm:inline-flex items-center h-9 px-3.5 rounded-full glass-button-secondary text-xs font-semibold text-white"
+              className="hidden sm:inline-flex items-center h-9 px-3.5 rounded-full btn-secondary text-xs font-semibold text-white"
             >
               {t.access.signInCta}
             </Link>
             <Link
               href="/register"
-              className="inline-flex items-center h-9 px-3.5 rounded-full glass-button-primary text-xs font-semibold text-white"
+              className="inline-flex items-center h-9 px-3.5 rounded-full btn-primary text-xs font-semibold text-white"
             >
               {t.access.registerCta}
             </Link>
@@ -239,7 +222,7 @@ export const TopHeader = React.memo(function TopHeader({ onOpenMobileNav }: TopH
             data-intro-target="account"
             className="flex items-center gap-2.5 p-1 sm:px-2.5 sm:py-1 rounded-full hover:bg-white/10 transition-colors border border-transparent hover:border-white/10"
           >
-            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-accent-violet via-accent-indigo to-accent-cyan p-[1px] shadow-glow-violet">
+            <div className="w-8 h-8 rounded-full bg-accent-violet p-[1px]">
               <div className="w-full h-full rounded-full bg-navy-950 flex items-center justify-center text-xs font-bold text-white">
                 {user?.fullName?.charAt(0) || "S"}
               </div>
@@ -255,7 +238,7 @@ export const TopHeader = React.memo(function TopHeader({ onOpenMobileNav }: TopH
           </button>
 
           {profileOpen && (
-            <div className="absolute end-0 mt-2 w-64 rounded-2xl glass-panel border border-white/15 p-2 shadow-2xl z-50 animate-in fade-in zoom-in-95">
+            <div className="absolute end-0 mt-2 w-64 rounded-2xl surface-panel border border-white/15 p-2 shadow-2xl z-50 animate-in fade-in zoom-in-95">
               <div className="p-3 border-b border-white/10">
                 <p className="text-xs font-bold text-white truncate">
                   {user?.fullName}

@@ -500,7 +500,8 @@ export interface ApiErrorShape {
     | "TOKEN_EXPIRED"
     | "NETWORK_ERROR"
     | "SERVER_ERROR"
-    | "NOT_FOUND";
+    | "NOT_FOUND"
+    | "CONFLICT";
   message: string;
   fieldErrors?: ApiValidationError[];
   status: number;

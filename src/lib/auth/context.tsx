@@ -18,6 +18,7 @@ import {
 } from "@/types/domain";
 import { authApi } from "@/lib/api/auth.api";
 import { tierForUser, type AccessTier } from "@/lib/access/access";
+import { saveAccessToken, clearAccessToken } from "@/lib/auth-storage";
 
 interface AuthContextValue {
   session: AuthSession | null;
@@ -89,6 +90,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         } else {
           setSessionState(parsed);
         }
+        // Mirror a restored live token into the foundation token store.
+        if (parsed.accessToken) saveAccessToken(parsed.accessToken);
       } else {
         // No stored session: the visitor is a guest. The workspace
         // shows its guest dashboard until he signs in — no session is
@@ -107,8 +110,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     try {
       if (next) {
         window.localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(next));
+        // Keep the foundation's token store (src/lib/auth-storage.ts)
+        // in sync: the shared api-client reads the bearer token from
+        // there in live mode.
+        if (next.accessToken) saveAccessToken(next.accessToken);
       } else {
         window.localStorage.removeItem(STORAGE_SESSION_KEY);
+        clearAccessToken();
       }
     } catch {
       // Ignore storage errors
@@ -164,7 +172,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         },
       };
       saveSession(updated);
-      router.push(role === "SYSTEM_ADMIN" ? "/admin" : "/dashboard");
+      router.push("/dashboard");
     },
     [session, saveSession, router]
   );

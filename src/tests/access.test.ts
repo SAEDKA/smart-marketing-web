@@ -45,12 +45,12 @@ describe("Access ladder (guest → account → company)", () => {
     expect(isHrefLocked("account", "/products")).toBe(true);
     expect(isHrefLocked("account", "/content-studio")).toBe(true);
     expect(isHrefLocked("account", "/campaigns")).toBe(true);
-    expect(isHrefLocked("account", "/analytics")).toBe(true);
+    expect(isHrefLocked("account", "/integrations")).toBe(true);
   });
 
   it("full accounts are never locked", () => {
     expect(isHrefLocked("full", "/products")).toBe(false);
     expect(isHrefLocked("full", "/settings/brand")).toBe(false);
-    expect(isHrefLocked("full", "/reports")).toBe(false);
+    expect(isHrefLocked("full", "/calendar")).toBe(false);
   });
 });
